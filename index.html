@@ -1,0 +1,4030 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- تشغيل كامل بدون إنترنت وتثبيت كتطبيق هاتف PWA -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="حاسبة القياسات والبناء">
+    <meta name="application-name" content="حاسبة القياسات والبناء">
+    <meta name="theme-color" id="metaThemeColor" content="#2563EB">
+
+    <!-- أيقونة التطبيق المدمجة (JH Squircle) لأجهزة iOS والمتصفحات -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2360A5FA'/%3E%3Cstop offset='50%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%231D4ED8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='url(%23g)'/%3E%3Ctext x='256' y='282' font-family='sans-serif' font-weight='700' font-size='210' fill='%23ffffff' text-anchor='middle' dominant-baseline='middle'%3EJH%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2360A5FA'/%3E%3Cstop offset='50%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%231D4ED8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='url(%23g)'/%3E%3Ctext x='256' y='282' font-family='sans-serif' font-weight='700' font-size='210' fill='%23ffffff' text-anchor='middle' dominant-baseline='middle'%3EJH%3C/text%3E%3C/svg%3E">
+
+    <!-- ملف Web App Manifest مدمج كـ Data URL للتثبيت الفوري -->
+    <link rel="manifest" id="pwaManifestLink" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1%22%2C%22short_name%22%3A%22%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1%22%2C%22description%22%3A%22%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B4%D9%83%D8%A7%D9%84%20%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A%D8%A9%20%D9%88%D9%83%D9%85%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D8%B7%D9%88%D9%86%20%D9%88%D8%A7%D9%84%D8%B7%D9%88%D8%A8%20%D9%88%D8%A7%D9%84%D8%AD%D8%AC%D8%B1%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23f1f5f9%22%2C%22theme_color%22%3A%22%232563EB%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22ar%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Cdefs%253E%253ClinearGradient%2520id%3D%27g%27%2520x1%3D%270%2525%27%2520y1%3D%270%2525%27%2520x2%3D%27100%2525%27%2520y2%3D%27100%2525%27%253E%253Cstop%2520offset%3D%270%2525%27%2520stop-color%3D%27%252360A5FA%27%2F%253E%253Cstop%2520offset%3D%2750%2525%27%2520stop-color%3D%27%25232563EB%27%2F%253E%253Cstop%2520offset%3D%27100%2525%27%2520stop-color%3D%27%25231D4ED8%27%2F%253E%253C%2FlinearGradient%253E%253C%2Fdefs%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27120%27%2520fill%3D%27url%28%2523g%29%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27282%27%2520font-family%3D%27sans-serif%27%2520font-weight%3D%27700%27%2520font-size%3D%27210%27%2520fill%3D%27%2523ffffff%27%2520text-anchor%3D%27middle%27%2520dominant-baseline%3D%27middle%27%253EJH%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%20512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D'>
+
+    <title>حاسبة القياسات وكميات البناء الشاملة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* هوية بصرية فاتحة ونقية Modern Clean Light Theme */
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-input: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --text-accent: #0284c7;
+            --border-card: #e2e8f0;
+            --border-subtle: #f1f5f9;
+            
+            /* ألوان تمييزية عصرية */
+            --accent-blue: #0284c7;
+            --accent-blue-hover: #0369a1;
+            --accent-blue-light: #e0f2fe;
+            --accent-green: #059669;
+            --accent-green-light: #ecfdf5;
+            --accent-green-border: #86efac;
+            --accent-danger: #e11d48;
+            --accent-danger-bg: #fff1f2;
+            --accent-danger-border: #fecdd3;
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --shadow-subtle: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+        }
+
+        /* هوية الوضع الليلي الدافئ Slate Gray Dark Mode */
+        body.dark-mode {
+            --bg-page: #1E293B;
+            --bg-card: #273449;
+            --bg-subtle: #334155;
+            --bg-input: #334155;
+            --text-main: #F8FAFC;
+            --text-muted: #CBD5E1;
+            --text-accent: #60A5FA;
+            --border-card: #475569;
+            --border-subtle: #334155;
+            --shadow-subtle: 0 12px 30px -6px rgba(15, 23, 42, 0.45), 0 4px 10px -2px rgba(15, 23, 42, 0.3);
+        }
+
+        /* تطبيق خط Cairo بوزن SemiBold (600) على العناصر الأساسية ووزن متوسط للأزرار */
+        *, *::before, *::after, input, select, textarea {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            font-weight: 600;
+            font-feature-settings: "tnum" 1, "ss01" 0;
+        }
+
+        button, button * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 500;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 14px 10px max(24px, env(safe-area-inset-bottom)) 10px;
+            direction: rtl;
+            touch-action: manipulation;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 520px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-subtle);
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+        }
+
+        /* شريط العنوان العلوي */
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            gap: 8px;
+        }
+
+        .header-title-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            cursor: pointer;
+        }
+
+        .header-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(145deg, rgba(96, 165, 250, 0.92) 0%, rgba(37, 99, 235, 0.88) 52%, rgba(29, 78, 216, 0.95) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-bottom-color: rgba(255, 255, 255, 0.14);
+            border-right-color: rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.03em;
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.45), 0 4px 8px -2px rgba(29, 78, 216, 0.28), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55), inset 0 -2px 4px rgba(15, 23, 42, 0.22);
+            flex-shrink: 0;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+
+        .header-icon::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.1) 46%, rgba(255, 255, 255, 0) 52%);
+            pointer-events: none;
+        }
+
+        .header-title-box:active .header-icon {
+            transform: translateY(2px) scale(0.95);
+        }
+
+        .header-text {
+            min-width: 0;
+        }
+
+        .header-text h1 {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-text p {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .header-theme-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-bottom-color: rgba(203, 213, 225, 0.6);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 249, 0.78) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 14px -3px rgba(15, 23, 42, 0.12), 0 2px 4px -1px rgba(15, 23, 42, 0.06), inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 -1.5px 2px rgba(148, 163, 184, 0.22);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+            touch-action: manipulation;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-theme-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%);
+            pointer-events: none;
+        }
+
+        .header-theme-btn:hover {
+            transform: translateY(-1.5px) scale(1.04);
+        }
+
+        .header-theme-btn:active {
+            transform: translateY(2px) scale(0.94);
+            box-shadow: 0 2px 5px -1px rgba(15, 23, 42, 0.12), inset 0 1px 2px rgba(15, 23, 42, 0.1);
+        }
+
+        body.dark-mode .header-theme-btn {
+            background: linear-gradient(145deg, rgba(71, 85, 105, 0.75) 0%, rgba(30, 41, 59, 0.85) 100%);
+            border-color: rgba(255, 255, 255, 0.22);
+            border-bottom-color: rgba(15, 23, 42, 0.5);
+            color: #FBBF24;
+            box-shadow: 0 8px 16px -4px rgba(15, 23, 42, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 -2px 3px rgba(15, 23, 42, 0.4);
+        }
+
+        .header-top-btn {
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-bottom-color: rgba(255, 255, 255, 0.14);
+            border-right-color: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 8px 11px;
+            border-radius: 14px;
+            font-size: 0.82rem;
+            font-weight: 500 !important;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+            touch-action: manipulation;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-top-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(255, 255, 255, 0) 54%);
+            pointer-events: none;
+        }
+
+        .header-top-btn:hover {
+            transform: translateY(-1.5px) scale(1.03);
+        }
+
+        .header-top-btn:active {
+            transform: translateY(2px) scale(0.95);
+        }
+
+        .header-top-btn.calc-btn {
+            background: linear-gradient(145deg, rgba(96, 165, 250, 0.92) 0%, rgba(37, 99, 235, 0.88) 55%, rgba(29, 78, 216, 0.96) 100%);
+            box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.48), 0 3px 6px -2px rgba(29, 78, 216, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.5), inset 0 -2px 3px rgba(15, 23, 42, 0.22);
+        }
+
+        .header-top-btn.calc-btn:active {
+            box-shadow: 0 3px 8px -2px rgba(37, 99, 235, 0.45), inset 0 1px 2px rgba(15, 23, 42, 0.22);
+        }
+
+        .header-top-btn.boq-btn {
+            background: linear-gradient(145deg, rgba(52, 211, 153, 0.92) 0%, rgba(16, 185, 129, 0.88) 55%, rgba(5, 150, 105, 0.96) 100%);
+            box-shadow: 0 8px 18px -4px rgba(16, 185, 129, 0.48), 0 3px 6px -2px rgba(5, 150, 105, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.5), inset 0 -2px 3px rgba(15, 23, 42, 0.22);
+        }
+
+        .header-top-btn.boq-btn:active {
+            box-shadow: 0 3px 8px -2px rgba(16, 185, 129, 0.45), inset 0 1px 2px rgba(15, 23, 42, 0.22);
+        }
+
+        .header-top-btn.boq-btn.active {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.95) 0%, rgba(5, 150, 105, 0.92) 60%, rgba(4, 120, 87, 0.98) 100%);
+            box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px #10B981, 0 8px 18px -4px rgba(5, 150, 105, 0.52), inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+        }
+
+        .badge-count {
+            background: #ffffff;
+            color: #059669;
+            font-size: 0.7rem;
+            font-weight: 600 !important;
+            padding: 1px 6px;
+            border-radius: 10px;
+            display: none;
+            line-height: 1.3;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ======================================================== */
+        /* شبكة الرئيسية (أيقونات Apple iOS Squircle ~72x72 بكسل)     */
+        /* ======================================================== */
+        .home-view {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 4px 2px;
+            animation: fadeIn 0.22s ease;
+        }
+
+        .home-category-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .home-category-title {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: #1E293B;
+            padding-right: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        body.dark-mode .home-category-title {
+            color: #F8FAFC;
+        }
+
+        .home-category-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border-subtle);
+        }
+
+        .tiles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px 10px;
+            justify-items: center;
+            align-items: start;
+        }
+
+        @media (max-width: 350px) {
+            .tiles-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .app-tile {
+            width: 100%;
+            max-width: 84px;
+            background: transparent;
+            border: none;
+            padding: 2px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px;
+            cursor: pointer;
+            touch-action: manipulation;
+            text-align: center;
+            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .app-tile:hover {
+            transform: translateY(-3px) scale(1.04);
+        }
+
+        .app-tile:active {
+            transform: translateY(2px) scale(0.93);
+            transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .tile-icon-wrap {
+            width: 68px;
+            height: 68px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            color: #ffffff;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.25px solid rgba(255, 255, 255, 0.48);
+            border-bottom-color: rgba(255, 255, 255, 0.14);
+            border-right-color: rgba(255, 255, 255, 0.18);
+            transition: box-shadow 0.26s ease, filter 0.26s ease, transform 0.18s ease;
+        }
+
+        /* لمعان زجاجي قطري علوي ثلاثي الأبعاد */
+        .tile-icon-wrap::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 21px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.12) 45%, rgba(255, 255, 255, 0) 51%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* حافة زجاجية داخلية مضيئة */
+        .tile-icon-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 21px;
+            box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.55), inset 0 -3px 6px rgba(15, 23, 42, 0.24);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* تدرجات 3D Glassmorphism الغنية للأقسام الثلاثة */
+        .tile-geom .tile-icon-wrap {
+            background: linear-gradient(145deg, rgba(52, 211, 153, 0.92) 0%, rgba(16, 185, 129, 0.86) 48%, rgba(5, 150, 105, 0.96) 100%);
+            box-shadow: 0 14px 26px -6px rgba(16, 185, 129, 0.52), 0 6px 12px -3px rgba(5, 150, 105, 0.32), 0 2px 0 rgba(4, 120, 87, 0.45);
+        }
+
+        .tile-geom:hover .tile-icon-wrap {
+            box-shadow: 0 18px 30px -6px rgba(16, 185, 129, 0.6), 0 8px 14px -3px rgba(5, 150, 105, 0.36), 0 2px 0 rgba(4, 120, 87, 0.5);
+        }
+
+        .tile-geom:active .tile-icon-wrap {
+            box-shadow: 0 6px 14px -4px rgba(16, 185, 129, 0.45), inset 0 2px 4px rgba(15, 23, 42, 0.25);
+        }
+
+        .tile-build .tile-icon-wrap {
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.94) 0%, rgba(245, 158, 11, 0.88) 45%, rgba(234, 88, 12, 0.96) 100%);
+            box-shadow: 0 14px 26px -6px rgba(245, 158, 11, 0.52), 0 6px 12px -3px rgba(234, 88, 12, 0.32), 0 2px 0 rgba(194, 65, 12, 0.45);
+        }
+
+        .tile-build:hover .tile-icon-wrap {
+            box-shadow: 0 18px 30px -6px rgba(245, 158, 11, 0.6), 0 8px 14px -3px rgba(234, 88, 12, 0.36), 0 2px 0 rgba(194, 65, 12, 0.5);
+        }
+
+        .tile-build:active .tile-icon-wrap {
+            box-shadow: 0 6px 14px -4px rgba(245, 158, 11, 0.45), inset 0 2px 4px rgba(15, 23, 42, 0.25);
+        }
+
+        .tile-struct .tile-icon-wrap {
+            background: linear-gradient(145deg, rgba(96, 165, 250, 0.92) 0%, rgba(37, 99, 235, 0.88) 50%, rgba(29, 78, 216, 0.96) 100%);
+            box-shadow: 0 14px 26px -6px rgba(37, 99, 235, 0.52), 0 6px 12px -3px rgba(29, 78, 216, 0.32), 0 2px 0 rgba(30, 64, 175, 0.45);
+        }
+
+        .tile-struct:hover .tile-icon-wrap {
+            box-shadow: 0 18px 30px -6px rgba(37, 99, 235, 0.6), 0 8px 14px -3px rgba(29, 78, 216, 0.36), 0 2px 0 rgba(30, 64, 175, 0.5);
+        }
+
+        .tile-struct:active .tile-icon-wrap {
+            box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.45), inset 0 2px 4px rgba(15, 23, 42, 0.25);
+        }
+
+        .tile-icon-wrap svg {
+            width: 32px;
+            height: 32px;
+            position: relative;
+            z-index: 3;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
+        }
+
+        .tile-label {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600 !important;
+            font-size: 15.5px;
+            color: var(--text-main);
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+            max-width: 86px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word;
+        }
+
+        /* ======================================================== */
+        /* شريط العودة للرئيسية وعنوان الأداة النشطة                */
+        /* ======================================================== */
+        .tool-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-card);
+            padding: 9px 12px;
+            border-radius: 18px;
+            box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+        }
+
+        .btn-back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #1E293B;
+            padding: 8px 13px;
+            border-radius: 14px;
+            font-size: 0.84rem;
+            font-weight: 500 !important;
+            cursor: pointer;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s, box-shadow 0.15s;
+            touch-action: manipulation;
+            box-shadow: 0 3px 8px -2px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            flex-shrink: 0;
+        }
+
+        .btn-back-home:hover {
+            background: #f1f5f9;
+            box-shadow: 0 5px 12px -2px rgba(15, 23, 42, 0.1);
+        }
+
+        .btn-back-home:active {
+            transform: scale(0.95);
+        }
+
+        body.dark-mode .btn-back-home {
+            background: #273449;
+            border-color: #475569;
+            color: #F8FAFC;
+            box-shadow: 0 3px 8px -2px rgba(15, 23, 42, 0.35);
+        }
+
+        body.dark-mode .btn-back-home:hover {
+            background: #334155;
+        }
+
+        .btn-back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.82) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            border-bottom-color: rgba(203, 213, 225, 0.7);
+            color: #1E293B;
+            padding: 8px 13px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 500 !important;
+            cursor: pointer;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s, box-shadow 0.15s;
+            touch-action: manipulation;
+            box-shadow: 0 6px 14px -3px rgba(15, 23, 42, 0.09), 0 2px 4px -1px rgba(15, 23, 42, 0.05), inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 -1.5px 2px rgba(148, 163, 184, 0.18);
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-back-home::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 55%);
+            pointer-events: none;
+        }
+
+        .btn-back-home:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px -3px rgba(15, 23, 42, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+        }
+
+        .btn-back-home:active {
+            transform: translateY(2px) scale(0.95);
+            box-shadow: 0 2px 5px -1px rgba(15, 23, 42, 0.1), inset 0 1px 2px rgba(15, 23, 42, 0.1);
+        }
+
+        body.dark-mode .btn-back-home {
+            background: linear-gradient(145deg, rgba(51, 65, 85, 0.82) 0%, rgba(30, 41, 59, 0.88) 100%);
+            border-color: rgba(255, 255, 255, 0.22);
+            border-bottom-color: rgba(15, 23, 42, 0.5);
+            color: #F8FAFC;
+            box-shadow: 0 6px 14px -3px rgba(15, 23, 42, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.18), inset 0 -2px 3px rgba(15, 23, 42, 0.35);
+        }
+
+        body.dark-mode .btn-back-home:hover {
+            background: linear-gradient(145deg, rgba(71, 85, 105, 0.88) 0%, rgba(39, 52, 73, 0.92) 100%);
+        }
+
+        .active-tool-header {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .tool-squircle-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-bottom-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .tool-squircle-badge::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 52%);
+            pointer-events: none;
+        }
+
+        .tool-squircle-badge::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 11px;
+            box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.5), inset 0 -2px 3px rgba(15, 23, 42, 0.22);
+            pointer-events: none;
+        }
+
+        .tool-squircle-badge.badge-geom {
+            background: linear-gradient(145deg, rgba(52, 211, 153, 0.92) 0%, rgba(16, 185, 129, 0.88) 50%, rgba(5, 150, 105, 0.96) 100%);
+            box-shadow: 0 6px 14px -3px rgba(16, 185, 129, 0.45);
+        }
+
+        .tool-squircle-badge.badge-masonry {
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.94) 0%, rgba(245, 158, 11, 0.88) 50%, rgba(234, 88, 12, 0.96) 100%);
+            box-shadow: 0 6px 14px -3px rgba(245, 158, 11, 0.45);
+        }
+
+        .tool-squircle-badge.badge-concrete {
+            background: linear-gradient(145deg, rgba(96, 165, 250, 0.92) 0%, rgba(37, 99, 235, 0.88) 50%, rgba(29, 78, 216, 0.96) 100%);
+            box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.45);
+        }
+
+        .active-tool-badge {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1E293B;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        body.dark-mode .active-tool-badge {
+            color: #F8FAFC;
+        }
+
+        /* البطاقات الداخلية للقسم */
+        .content-card {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        /* شريط التبويب الفرعي وأزرار التبديل بنمط Apple Squircle */
+        .sub-mode-row {
+            display: flex;
+            gap: 6px;
+            background: var(--bg-subtle);
+            padding: 5px;
+            border-radius: 16px;
+            border: 1px solid var(--border-card);
+            width: 100%;
+        }
+
+        .sub-mode-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #475569;
+            padding: 10px 6px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500 !important;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+            touch-action: manipulation;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        body.dark-mode .sub-mode-btn {
+            color: #CBD5E1;
+        }
+
+        .sub-mode-btn:active {
+            transform: translateY(2px) scale(0.96);
+        }
+
+        .sub-mode-btn.active {
+            background: linear-gradient(145deg, rgba(96, 165, 250, 0.92) 0%, rgba(37, 99, 235, 0.88) 55%, rgba(29, 78, 216, 0.96) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-bottom-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.45), inset 0 -1.5px 2px rgba(15, 23, 42, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sub-mode-btn.active::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 52%);
+            pointer-events: none;
+        }
+
+        /* صف الخيار الثنائي الخاص بالصيغة (مثل نصف القطر / القطر الكامل) */
+        .mode-choice-row {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .mode-choice-btn {
+            flex: 1;
+            padding: 10px 8px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 500 !important;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.85) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            color: #475569;
+            box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+            touch-action: manipulation;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-mode .mode-choice-btn {
+            color: #CBD5E1;
+            background: linear-gradient(145deg, rgba(51, 65, 85, 0.85) 0%, rgba(39, 52, 73, 0.9) 100%);
+            border-color: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .mode-choice-btn:active {
+            transform: translateY(2px) scale(0.96);
+        }
+
+        .mode-choice-btn.active {
+            background: linear-gradient(145deg, rgba(52, 211, 153, 0.92) 0%, rgba(16, 185, 129, 0.88) 55%, rgba(5, 150, 105, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-bottom-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            box-shadow: 0 8px 18px -4px rgba(16, 185, 129, 0.46), inset 0 1.5px 1px rgba(255, 255, 255, 0.48), inset 0 -1.5px 2px rgba(15, 23, 42, 0.2);
+        }
+
+        .mode-choice-btn.active::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 52%);
+            pointer-events: none;
+        }
+
+        /* حقول الإدخال */
+        .fields-container {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .fields-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .fields-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 410px) {
+            .fields-grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .fields-grid-3 > div:last-child {
+                grid-column: span 2;
+            }
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field-label {
+            font-size: 15px;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        body.dark-mode .field-label {
+            color: #CBD5E1;
+        }
+
+        .field-input-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .field-unit-tag {
+            position: absolute;
+            right: 14px;
+            font-size: 16px;
+            color: var(--text-muted);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .field-input-box input, .field-input-box select {
+            width: 100%;
+            height: 50px;
+            background: var(--bg-input);
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 0 54px 0 14px;
+            color: var(--text-main);
+            font-size: 16px;
+            direction: ltr;
+            text-align: right;
+            outline: none;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+            -webkit-appearance: none;
+        }
+
+        body.dark-mode .field-input-box input,
+        body.dark-mode .field-input-box select,
+        body.dark-mode .compact-input {
+            border-color: #475569;
+            background-color: #334155;
+            color: #F8FAFC;
+        }
+
+        .field-input-box select {
+            direction: rtl;
+            text-align: right;
+            padding: 0 14px 0 14px;
+            font-size: 15px;
+            background-color: var(--bg-input);
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .field-input-box input:focus, .field-input-box select:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.16);
+        }
+
+        .compact-input {
+            width: 100%;
+            height: 48px;
+            background: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 0 12px;
+            font-size: 16px;
+            direction: ltr;
+            text-align: right;
+            outline: none;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        .info-box {
+            background: rgba(2, 132, 199, 0.08);
+            border: 1px solid rgba(2, 132, 199, 0.22);
+            color: var(--text-main);
+            padding: 11px 13px;
+            border-radius: 14px;
+            font-size: 14.5px;
+            line-height: 1.5;
+        }
+
+        body.dark-mode .field-label {
+            color: #CBD5E1;
+        }
+
+        .field-input-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .field-input-box input, .field-input-box select {
+            width: 100%;
+            height: 48px;
+            background: var(--bg-input);
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 0 46px 0 14px;
+            color: var(--text-main);
+            font-size: 1.12rem;
+            direction: ltr;
+            text-align: right;
+            outline: none;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+            -webkit-appearance: none;
+        }
+
+        body.dark-mode .field-input-box input,
+        body.dark-mode .field-input-box select,
+        body.dark-mode .compact-input {
+            border-color: #475569;
+            background-color: #334155;
+            color: #F8FAFC;
+        }
+
+        .field-input-box select {
+            direction: rtl;
+            text-align: right;
+            padding: 0 14px 0 14px;
+            font-size: 0.85rem;
+            background-color: var(--bg-input);
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .field-input-box input:focus, .field-input-box select:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.16);
+        }
+
+        .compact-input {
+            width: 100%;
+            height: 46px;
+            background: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 0 12px;
+            font-size: 1rem;
+            direction: ltr;
+            text-align: right;
+            outline: none;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        .compact-input:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.16);
+        }
+
+        input::placeholder {
+            color: #CBD5E1;
+            opacity: 1;
+        }
+
+        body.dark-mode input::placeholder {
+            color: #64748B;
+        }
+        /* أزرار العمليات الرئيسية بنمط 3D Glassmorphism */
+        .action-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-action-primary {
+            flex: 2;
+            height: 50px;
+            background: linear-gradient(145deg, rgba(96, 165, 250, 0.92) 0%, rgba(37, 99, 235, 0.88) 50%, rgba(29, 78, 216, 0.96) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #ffffff;
+            border: 1.25px solid rgba(255, 255, 255, 0.45);
+            border-bottom-color: rgba(255, 255, 255, 0.14);
+            border-right-color: rgba(255, 255, 255, 0.18);
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 500 !important;
+            cursor: pointer;
+            box-shadow: 0 12px 22px -5px rgba(37, 99, 235, 0.48), 0 4px 8px -2px rgba(29, 78, 216, 0.28), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.5), inset 0 -2.5px 4px rgba(15, 23, 42, 0.22);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+            touch-action: manipulation;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-action-primary::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.08) 46%, rgba(255, 255, 255, 0) 52%);
+            pointer-events: none;
+        }
+
+        .btn-action-primary.btn-grad-geom {
+            background: linear-gradient(145deg, rgba(52, 211, 153, 0.92) 0%, rgba(16, 185, 129, 0.88) 50%, rgba(5, 150, 105, 0.96) 100%);
+            box-shadow: 0 12px 22px -5px rgba(16, 185, 129, 0.48), 0 4px 8px -2px rgba(5, 150, 105, 0.28), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.5), inset 0 -2.5px 4px rgba(15, 23, 42, 0.22);
+        }
+
+        .btn-action-primary.btn-grad-masonry {
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.94) 0%, rgba(245, 158, 11, 0.88) 48%, rgba(234, 88, 12, 0.96) 100%);
+            box-shadow: 0 12px 22px -5px rgba(245, 158, 11, 0.48), 0 4px 8px -2px rgba(234, 88, 12, 0.28), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.5), inset 0 -2.5px 4px rgba(15, 23, 42, 0.22);
+        }
+
+        .btn-action-primary.btn-grad-concrete {
+            background: linear-gradient(145deg, rgba(96, 165, 250, 0.92) 0%, rgba(37, 99, 235, 0.88) 50%, rgba(29, 78, 216, 0.96) 100%);
+            box-shadow: 0 12px 22px -5px rgba(37, 99, 235, 0.48), 0 4px 8px -2px rgba(29, 78, 216, 0.28), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.5), inset 0 -2.5px 4px rgba(15, 23, 42, 0.22);
+        }
+
+        .btn-action-primary:hover {
+            transform: translateY(-1.5px) scale(1.01);
+        }
+
+        .btn-action-primary:active {
+            transform: translateY(2px) scale(0.96);
+            box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.25), inset 0 2px 4px rgba(15, 23, 42, 0.25);
+        }
+
+        .btn-action-clear {
+            flex: 1;
+            height: 50px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.82) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #475569;
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            border-bottom-color: rgba(203, 213, 225, 0.72);
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 500 !important;
+            cursor: pointer;
+            box-shadow: 0 6px 14px -3px rgba(15, 23, 42, 0.08), inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 -2px 3px rgba(148, 163, 184, 0.2);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s, box-shadow 0.15s;
+            touch-action: manipulation;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-action-clear::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 55%);
+            pointer-events: none;
+        }
+
+        .btn-action-clear:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-action-clear:active {
+            transform: translateY(2px) scale(0.96);
+            box-shadow: 0 2px 5px -1px rgba(15, 23, 42, 0.1), inset 0 1.5px 3px rgba(15, 23, 42, 0.12);
+        }
+
+        body.dark-mode .btn-action-clear {
+            background: linear-gradient(145deg, rgba(71, 85, 105, 0.78) 0%, rgba(39, 52, 73, 0.88) 100%);
+            border-color: rgba(255, 255, 255, 0.22);
+            border-bottom-color: rgba(15, 23, 42, 0.5);
+            color: #CBD5E1;
+            box-shadow: 0 6px 14px -3px rgba(15, 23, 42, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.18), inset 0 -2px 3px rgba(15, 23, 42, 0.35);
+        }
+
+        body.dark-mode .btn-action-clear:hover {
+            background: linear-gradient(145deg, rgba(71, 85, 105, 0.9) 0%, rgba(51, 65, 85, 0.94) 100%);
+        }
+
+        /* صندوق رسالة الخطأ */
+        .error-message {
+            display: none;
+            background: var(--accent-danger-bg);
+            border: 1px solid var(--accent-danger-border);
+            color: #be123c;
+            padding: 11px 13px;
+            border-radius: 14px;
+            font-size: 14.5px;
+            line-height: 1.45;
+        }
+
+        /* بطاقة النتائج */
+        .results-box {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            background: #ffffff;
+            border: none;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15), 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+            animation: fadeIn 0.2s ease;
+            color: #ffffff;
+        }
+
+        .results-box.theme-geom {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            box-shadow: 0 10px 24px -4px rgba(16, 185, 129, 0.35);
+        }
+
+        .results-box.theme-concrete {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            box-shadow: 0 10px 24px -4px rgba(37, 99, 235, 0.35);
+        }
+
+        .results-box.theme-masonry {
+            background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+            box-shadow: 0 10px 24px -4px rgba(245, 158, 11, 0.35);
+        }
+
+        .res-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.28);
+            padding-bottom: 9px;
+            gap: 10px;
+        }
+
+        .res-line:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .res-line .res-label {
+            font-size: 15.5px;
+            color: rgba(255, 255, 255, 0.94);
+        }
+
+        .res-line .res-val {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+            direction: ltr;
+        }
+
+        .res-line .res-val.highlight {
+            font-size: 19.5px;
+        }
+
+        /* زر إضافة بند للكشف التجميعي بنمط 3D Glassmorphism */
+        .btn-add-boq {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.88) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            color: #0f172a;
+            padding: 12px 14px;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 500 !important;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s;
+            touch-action: manipulation;
+            margin-top: 6px;
+            box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.2), inset 0 1.5px 1px #ffffff, inset 0 -2px 3px rgba(148, 163, 184, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-add-boq::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%);
+            pointer-events: none;
+        }
+
+        .btn-add-boq:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-add-boq:active {
+            transform: translateY(2px) scale(0.96);
+            box-shadow: 0 3px 8px -2px rgba(0, 0, 0, 0.18), inset 0 1.5px 3px rgba(15, 23, 42, 0.15);
+        }
+
+        .btn-add-boq.secondary-boq {
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            box-shadow: 0 6px 14px -3px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .btn-add-boq.secondary-boq:active {
+            transform: translateY(2px) scale(0.96);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ======================================================== */
+        /* تصميم جدول التجميع والتكاليف (BOQ) بنمط Apple iOS          */
+        /* ======================================================== */
+        .boq-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+        }
+
+        .boq-kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: 0 3px 10px -2px rgba(15, 23, 42, 0.04);
+        }
+
+        body.dark-mode .boq-kpi-card {
+            background: #334155;
+        }
+
+        .boq-kpi-label {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .boq-kpi-val {
+            font-size: 21px;
+            color: var(--text-main);
+            direction: ltr;
+            text-align: right;
+        }
+
+        .boq-total-banner {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            color: #ffffff;
+            box-shadow: 0 10px 22px -5px rgba(16, 185, 129, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+        }
+
+        .boq-total-banner .boq-kpi-label {
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 15px;
+        }
+
+        .boq-total-banner .boq-kpi-val.total-cost {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .pricing-section {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pricing-section-title {
+            font-size: 15px;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        body.dark-mode .pricing-section-title {
+            color: #F8FAFC;
+        }
+
+        .boq-table-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            overflow-x: auto;
+            box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+        }
+
+        body.dark-mode .boq-table th {
+            background: #1E293B;
+            color: #CBD5E1;
+        }
+
+        body.dark-mode .boq-tag {
+            background: rgba(37, 99, 235, 0.22);
+            color: #93C5FD;
+        }
+
+        body.dark-mode .btn-del-item {
+            background: rgba(225, 29, 72, 0.16);
+            border-color: rgba(244, 63, 94, 0.35);
+            color: #FDA4AF;
+        }
+
+        .boq-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .boq-table th {
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            padding: 11px 9px;
+            border-bottom: 1px solid var(--border-card);
+            font-size: 14px;
+        }
+
+        .boq-table td {
+            padding: 11px 9px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-main);
+        }
+
+        .boq-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .boq-tag {
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            background: var(--accent-blue-light);
+            color: var(--accent-blue);
+        }
+
+        .btn-del-item {
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            color: #e11d48;
+            font-weight: 500 !important;
+            cursor: pointer;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
+            touch-action: manipulation;
+        }
+
+        .btn-del-item:active {
+            transform: scale(0.9);
+            background: #ffe4e6;
+        }
+
+        .empty-boq-msg {
+            padding: 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .boq-actions-bar {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-boq-action {
+            flex: 1;
+            height: 48px;
+            padding: 0 14px;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 500 !important;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            touch-action: manipulation;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.25px solid rgba(255, 255, 255, 0.45);
+            border-bottom-color: rgba(255, 255, 255, 0.14);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+
+        .btn-boq-action::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 52%);
+            pointer-events: none;
+        }
+
+        .btn-boq-action:hover {
+            transform: translateY(-1.5px);
+        }
+
+        .btn-boq-action:active {
+            transform: translateY(2px) scale(0.96);
+        }
+
+        .btn-boq-action.danger {
+            color: #ffffff;
+            background: linear-gradient(145deg, rgba(251, 113, 133, 0.92) 0%, rgba(225, 29, 72, 0.88) 55%, rgba(190, 18, 60, 0.96) 100%);
+            box-shadow: 0 10px 20px -4px rgba(225, 29, 72, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.45), inset 0 -2px 3px rgba(15, 23, 42, 0.22);
+        }
+
+        .btn-boq-action.primary {
+            color: #ffffff;
+            background: linear-gradient(145deg, rgba(96, 165, 250, 0.92) 0%, rgba(37, 99, 235, 0.88) 50%, rgba(29, 78, 216, 0.96) 100%);
+            box-shadow: 0 10px 20px -4px rgba(37, 99, 235, 0.44), inset 0 1.5px 1px rgba(255, 255, 255, 0.45), inset 0 -2px 3px rgba(15, 23, 42, 0.22);
+        }
+
+        /* ======================================================== */
+        /* نافذة الآلة الحاسبة المنبثقة الذكية بنمط Apple iOS        */
+        /* ======================================================== */
+        .calc-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 14px;
+        }
+
+        .calc-popup-card {
+            background: var(--bg-card);
+            width: 100%;
+            max-width: 380px;
+            max-height: 94vh;
+            overflow-y: auto;
+            border-radius: 26px;
+            padding: 18px 16px 20px 16px;
+            border: 1px solid var(--border-card);
+            box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.24);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .calc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .calc-close-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-card);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500 !important;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
+            touch-action: manipulation;
+        }
+
+        .calc-close-btn:active {
+            transform: scale(0.92);
+            background: #e2e8f0;
+        }
+
+        .calc-title-box {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--text-main);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .calc-modal-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, rgba(96, 165, 250, 0.92) 0%, rgba(37, 99, 235, 0.88) 50%, rgba(29, 78, 216, 0.96) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.45), inset 0 1.5px 1px rgba(255, 255, 255, 0.48);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calc-modal-badge::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 52%);
+            pointer-events: none;
+        }
+
+        .calc-screen {
+            background: var(--bg-subtle);
+            border-radius: 18px;
+            padding: 14px 16px;
+            min-height: 88px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+            border: 1px solid var(--border-card);
+        }
+
+        .calc-sub-text {
+            color: var(--text-muted);
+            font-size: 16px;
+            direction: ltr;
+            min-height: 20px;
+        }
+
+        .calc-main-num {
+            color: #059669;
+            font-size: 2.5rem;
+            font-weight: 700;
+            direction: ltr;
+            line-height: 1.15;
+            word-break: break-all;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .c-btn {
+            height: 54px;
+            border-radius: 14px;
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            font-size: 22px;
+            font-weight: 500 !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.12s, box-shadow 0.12s;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .c-btn:active {
+            transform: scale(0.92);
+        }
+
+        .c-num {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            color: #1E293B;
+            box-shadow: 0 3px 6px -1px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+        }
+        .c-num:active {
+            background: #f1f5f9;
+        }
+
+        body.dark-mode .c-num {
+            background: linear-gradient(180deg, #334155 0%, #273449 100%);
+            color: #F8FAFC;
+            border-color: #475569;
+            box-shadow: 0 3px 6px -1px rgba(15, 23, 42, 0.35);
+        }
+
+        .c-op {
+            background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%);
+            border-color: #bfdbfe;
+            color: #1D4ED8;
+            font-size: 1.38rem;
+            box-shadow: 0 3px 6px -1px rgba(37, 99, 235, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        .c-op:active {
+            background: #bfdbfe;
+        }
+
+        body.dark-mode .c-op {
+            background: linear-gradient(145deg, rgba(37, 99, 235, 0.25) 0%, rgba(29, 78, 216, 0.35) 100%);
+            border-color: rgba(96, 165, 250, 0.35);
+            color: #93C5FD;
+            box-shadow: none;
+        }
+
+        .c-clear {
+            background: linear-gradient(145deg, #fff1f2 0%, #ffe4e6 100%);
+            color: #e11d48;
+            border-color: #fecdd3;
+            box-shadow: 0 3px 6px -1px rgba(225, 29, 72, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        body.dark-mode .c-clear {
+            background: linear-gradient(145deg, rgba(225, 29, 72, 0.22) 0%, rgba(190, 18, 60, 0.3) 100%);
+            border-color: rgba(251, 113, 133, 0.35);
+            color: #FDA4AF;
+            box-shadow: none;
+        }
+
+        .calc-sub-text {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            direction: ltr;
+            min-height: 18px;
+        }
+
+        .calc-main-num {
+            color: #059669;
+            font-size: 2.35rem;
+            font-weight: 700;
+            direction: ltr;
+            line-height: 1.15;
+            word-break: break-all;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .c-btn {
+            height: 52px;
+            border-radius: 14px;
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            font-size: 1.28rem;
+            font-weight: 500 !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.12s, box-shadow 0.12s;
+            user-select: none;
+            touch-action: manipulation;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .c-btn:active {
+            transform: translateY(2px) scale(0.93);
+        }
+
+        .c-num {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.85) 100%);
+            color: #1E293B;
+            box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.08), inset 0 1.5px 1px #ffffff, inset 0 -1.5px 2px rgba(148, 163, 184, 0.15);
+        }
+        .c-num:active {
+            background: #f1f5f9;
+        }
+
+        .c-op {
+            background: linear-gradient(145deg, rgba(239, 246, 255, 0.92) 0%, rgba(219, 234, 254, 0.85) 100%);
+            border-color: rgba(191, 219, 254, 0.95);
+            color: #1D4ED8;
+            font-size: 24px;
+            box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
+        }
+        .c-op:active {
+            background: #bfdbfe;
+        }
+
+        .c-clear {
+            background: linear-gradient(145deg, rgba(255, 241, 242, 0.92) 0%, rgba(255, 228, 230, 0.85) 100%);
+            color: #e11d48;
+            border-color: rgba(254, 205, 211, 0.95);
+            box-shadow: 0 4px 10px -2px rgba(225, 29, 72, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
+        }
+
+        .c-equal {
+            background: linear-gradient(145deg, rgba(96, 165, 250, 0.92) 0%, rgba(37, 99, 235, 0.88) 50%, rgba(29, 78, 216, 0.96) 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.48), inset 0 1.5px 1px rgba(255, 255, 255, 0.48), inset 0 -2px 3px rgba(15, 23, 42, 0.2);
+            font-size: 25px;
+        }
+
+        .calc-insert-btn {
+            background: linear-gradient(145deg, rgba(52, 211, 153, 0.92) 0%, rgba(16, 185, 129, 0.88) 50%, rgba(5, 150, 105, 0.96) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.25px solid rgba(255, 255, 255, 0.45);
+            border-bottom-color: rgba(255, 255, 255, 0.14);
+            border-radius: 15px;
+            height: 50px;
+            padding: 0 14px;
+            color: #ffffff;
+            font-size: 15.5px;
+            font-weight: 500 !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -4px rgba(16, 185, 129, 0.46), inset 0 1.5px 1px rgba(255, 255, 255, 0.48), inset 0 -2px 3px rgba(15, 23, 42, 0.22);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+            touch-action: manipulation;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calc-insert-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 52%);
+            pointer-events: none;
+        }
+
+        .calc-insert-btn:active {
+            transform: translateY(2px) scale(0.96);
+        }
+
+        /* رسالة الإشعار التلقائية (Toast) */
+        .toast-box {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid #334155;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            z-index: 99999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .toast-box.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ======================================================== */
+        /* شريط تثبيت التطبيق العائم للهواتف (PWA Install Banner)     */
+        /* ======================================================== */
+        .pwa-install-banner {
+            position: fixed;
+            bottom: max(14px, env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%) translateY(130%);
+            width: calc(100% - 24px);
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            border-radius: 22px;
+            padding: 12px 14px;
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.22), 0 4px 12px -2px rgba(37, 99, 235, 0.12);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 9998;
+            transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        body.dark-mode .pwa-install-banner {
+            background: rgba(39, 52, 73, 0.96);
+            border-color: #475569;
+        }
+
+        body.dark-mode .pwa-banner-title {
+            color: #F8FAFC;
+        }
+
+        body.dark-mode .pwa-banner-sub {
+            color: #CBD5E1;
+        }
+
+        body.dark-mode .btn-pwa-dismiss {
+            background: #334155;
+            border-color: #475569;
+            color: #CBD5E1;
+        }
+
+        body.dark-mode .pwa-ios-guide {
+            background: rgba(37, 99, 235, 0.2);
+            border-color: rgba(96, 165, 250, 0.35);
+            color: #93C5FD;
+        }
+
+        .pwa-banner-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .pwa-banner-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .pwa-banner-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #60A5FA 0%, #2563EB 50%, #1D4ED8 100%);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+        }
+
+        .pwa-banner-text {
+            min-width: 0;
+        }
+
+        .pwa-banner-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #1E293B;
+            line-height: 1.3;
+        }
+
+        .pwa-banner-sub {
+            font-size: 0.74rem;
+            color: #64748b;
+            line-height: 1.35;
+        }
+
+        .pwa-banner-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-pwa-install {
+            background: linear-gradient(145deg, #60A5FA 0%, #2563EB 50%, #1D4ED8 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            padding: 9px 14px;
+            font-size: 0.84rem;
+            font-weight: 500 !important;
+            cursor: pointer;
+            box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+            touch-action: manipulation;
+            white-space: nowrap;
+        }
+
+        .btn-pwa-install:active {
+            transform: scale(0.94);
+        }
+
+        .btn-pwa-dismiss {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .pwa-ios-guide {
+            display: none;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 8px 11px;
+            font-size: 0.78rem;
+            color: #1e40af;
+            line-height: 1.5;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تنسيق خاص بالطباعة */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0;
+            }
+            .header-bar, .tool-topbar, .action-row, .boq-actions-bar, .btn-del-item, .pricing-section, .pwa-install-banner {
+                display: none !important;
+            }
+            .app-container {
+                max-width: 100%;
+                border: none;
+                box-shadow: none;
+                padding: 0;
+            }
+            .boq-table-wrapper {
+                border: 1px solid #ccc;
+            }
+            .boq-table th, .boq-table td {
+                color: #000000 !important;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- شريط الرأس العلوي مع أزرار الحاسبة و BOQ -->
+    <header class="header-bar">
+        <div class="header-title-box" onclick="goHome()">
+            <div class="header-icon">JH</div>
+            <div class="header-text">
+                <h1>حاسبة القياسات والبناء</h1>
+                <p>الهندسة، الباطون، الطوب والحجر</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="header-theme-btn" id="themeToggleBtn" onclick="toggleDarkMode()" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل الوضع الليلي">
+                <!-- أيقونة القمر (الوضع النهاري -> التبديل لليلي) -->
+                <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <!-- أيقونة الشمس (الوضع الليلي -> التبديل للنهاري) -->
+                <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+            </button>
+            <button class="header-top-btn calc-btn" onclick="openCalcModal(null)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <rect x="4" y="2" width="16" height="20" rx="2"/>
+                    <line x1="8" y1="6" x2="16" y2="6"/>
+                    <path d="M16 10h.01M12 10h.01M8 10h.01M16 14h.01M12 14h.01M8 14h.01M16 18h.01M12 18h.01M8 18h.01"/>
+                </svg>
+                <span>الحاسبة</span>
+            </button>
+            <button class="header-top-btn boq-btn" id="topBoqBtn" onclick="openBoqView()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <path d="M9 11l3 3L22 4"/>
+                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                </svg>
+                <span>BOQ</span>
+                <span class="badge-count" id="boqBadge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ======================================================== -->
+    <!-- 0. الشاشة الرئيسية (أيقونات Apple iOS Squircle عصرية)     -->
+    <!-- ======================================================== -->
+    <main id="view-home" class="home-view">
+
+        <!-- المجموعة 1: الأشكال الهندسية 2D و 3D -->
+        <div class="home-category-group">
+            <div class="home-category-title">الأشكال الهندسية والمساحات</div>
+            <div class="tiles-grid">
+                
+                <!-- مربع (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'square')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" fill-opacity="0.16"/>
+                            <line x1="5" y1="19" x2="19" y2="5" stroke-dasharray="2.5 2.5" stroke-width="1.7" stroke-opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">مربع</span>
+                </button>
+
+                <!-- مستطيل (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'rect')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2.5" y="6" width="19" height="12" rx="2.8" fill="currentColor" fill-opacity="0.16"/>
+                            <path d="M6.5 14.5h11M6.5 13v3M17.5 13v3" stroke-width="1.6" stroke-opacity="0.85"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">مستطيل</span>
+                </button>
+
+                <!-- مثلث (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'triangle')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.4 4.3a1.85 1.85 0 0 1 3.2 0l7.5 13a1.85 1.85 0 0 1-1.6 2.7H4.5a1.85 1.85 0 0 1-1.6-2.7l7.5-13z" fill="currentColor" fill-opacity="0.16"/>
+                            <line x1="12" y1="5.5" x2="12" y2="19.5" stroke-dasharray="2 2.2" stroke-width="1.7" stroke-opacity="0.85"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">مثلث</span>
+                </button>
+
+                <!-- دائرة (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'circle')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="8.8" fill="currentColor" fill-opacity="0.16"/>
+                            <line x1="12" y1="12" x2="19.5" y2="7.6" stroke-width="1.9"/>
+                            <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">دائرة</span>
+                </button>
+
+                <!-- القوس والسهم (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'arc_calc')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 17.5a9.5 9.5 0 0 1 18 0H3z" fill="currentColor" fill-opacity="0.18"/>
+                            <line x1="12" y1="8.5" x2="12" y2="17.5" stroke-dasharray="2 2" stroke-width="1.7"/>
+                            <path d="M10 10.5L12 8.3l2 2.2" stroke-width="1.7"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">القوس والسهم</span>
+                </button>
+
+                <!-- أسطوانة 3D (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'cylinder')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 6.2v11.6c0 1.66 3.13 3 7 3s7-1.34 7-3V6.2" fill="currentColor" fill-opacity="0.12"/>
+                            <ellipse cx="12" cy="6.2" rx="7" ry="2.8" fill="currentColor" fill-opacity="0.28"/>
+                            <path d="M5 17.8c0 1.66 3.13 3 7 3s7-1.34 7-3"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">أسطوانة 3D</span>
+                </button>
+
+                <!-- مكعب / متوازي 3D (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'box')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 3 20.5 7.8 12 12.6 3.5 7.8" fill="currentColor" fill-opacity="0.32"/>
+                            <polygon points="3.5 7.8 12 12.6 12 21.2 3.5 16.4" fill="currentColor" fill-opacity="0.14"/>
+                            <path d="M20.5 16.4V7.8L12 3 3.5 7.8v8.6L12 21.2l8.5-4.8z"/>
+                            <polyline points="3.5 7.8 12 12.6 20.5 7.8"/>
+                            <line x1="12" y1="21.2" x2="12" y2="12.6"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">مكعب 3D</span>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- المجموعة 2: الجدران، الأسقف، والحجر -->
+        <div class="home-category-group">
+            <div class="home-category-title">الجدران، الأسقف، والحجر</div>
+            <div class="tiles-grid">
+
+                <!-- جدران وطوب (SF-style) -->
+                <button class="app-tile tile-build" onclick="openTool('build', 'walls')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="currentColor" fill-opacity="0.15"/>
+                            <line x1="3" y1="9.5" x2="21" y2="9.5"/>
+                            <line x1="3" y1="14.5" x2="21" y2="14.5"/>
+                            <line x1="12" y1="4.5" x2="12" y2="9.5"/>
+                            <line x1="8.5" y1="9.5" x2="8.5" y2="14.5"/>
+                            <line x1="15.5" y1="9.5" x2="15.5" y2="14.5"/>
+                            <line x1="12" y1="14.5" x2="12" y2="19.5"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">جدران وطوب</span>
+                </button>
+
+                <!-- سقف مصمت (SF-style) -->
+                <button class="app-tile tile-build" onclick="openTool('build', 'solid')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 4.5 21.5 9.5 12 14.5 2.5 9.5" fill="currentColor" fill-opacity="0.32"/>
+                            <polygon points="2.5 9.5 12 14.5 12 18.5 2.5 13.5" fill="currentColor" fill-opacity="0.16"/>
+                            <polygon points="12 4.5 21.5 9.5 12 14.5 2.5 9.5"/>
+                            <polyline points="2.5 13.5 12 18.5 21.5 13.5"/>
+                            <line x1="2.5" y1="9.5" x2="2.5" y2="13.5"/>
+                            <line x1="12" y1="14.5" x2="12" y2="18.5"/>
+                            <line x1="21.5" y1="9.5" x2="21.5" y2="13.5"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">سقف مصمت</span>
+                </button>
+
+                <!-- سقف ريبس (SF-style) -->
+                <button class="app-tile tile-build" onclick="openTool('build', 'rib')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2.5 6h19v3.5h-2.2v8h-2.6v-8h-3.4v8h-2.6v-8H7.3v8H4.7v-8H2.5V6z" fill="currentColor" fill-opacity="0.28"/>
+                            <rect x="7.3" y="10.8" width="3.4" height="5.8" rx="0.8" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/>
+                            <rect x="13.3" y="10.8" width="3.4" height="5.8" rx="0.8" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">سقف ريبس</span>
+                </button>
+
+                <!-- حجر بناء (SF-style) -->
+                <button class="app-tile tile-build" onclick="openTool('build', 'stone')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="currentColor" fill-opacity="0.14"/>
+                            <line x1="3" y1="9.5" x2="21" y2="9.5"/>
+                            <line x1="3" y1="14.5" x2="21" y2="14.5"/>
+                            <line x1="14" y1="4.5" x2="14" y2="9.5"/>
+                            <line x1="9.5" y1="9.5" x2="9.5" y2="14.5"/>
+                            <line x1="15" y1="14.5" x2="15" y2="19.5"/>
+                            <line x1="6" y1="7" x2="11" y2="7" stroke-width="1.5" stroke-opacity="0.8"/>
+                            <line x1="12.5" y1="12" x2="18" y2="12" stroke-width="1.5" stroke-opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">حجر بناء</span>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- المجموعة 3: العناصر الإنشائية (أعمدة، قواعد، شناجات) -->
+        <div class="home-category-group">
+            <div class="home-category-title">الأعمدة، القواعد، والشناجات</div>
+            <div class="tiles-grid">
+
+                <!-- أعمدة خرسانية مسلحة (SF-style) -->
+                <button class="app-tile tile-struct" onclick="openTool('build', 'col')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="8" y="3.5" width="8" height="17" rx="1.5" fill="currentColor" fill-opacity="0.22"/>
+                            <line x1="5.5" y1="3.5" x2="18.5" y2="3.5"/>
+                            <line x1="5.5" y1="20.5" x2="18.5" y2="20.5"/>
+                            <line x1="10.4" y1="4.5" x2="10.4" y2="19.5" stroke-width="1.5" stroke-opacity="0.85"/>
+                            <line x1="13.6" y1="4.5" x2="13.6" y2="19.5" stroke-width="1.5" stroke-opacity="0.85"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">أعمدة</span>
+                </button>
+
+                <!-- قواعد منفصلة مدرجة (SF-style) -->
+                <button class="app-tile tile-struct" onclick="openTool('build', 'foot')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9.5" y="3" width="5" height="8.5" rx="0.8" fill="currentColor" fill-opacity="0.24"/>
+                            <path d="M6.5 11.5h11l2.5 4.5H4l2.5-4.5z" fill="currentColor" fill-opacity="0.16"/>
+                            <rect x="3" y="16" width="18" height="4.5" rx="1.4" fill="currentColor" fill-opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">قواعد</span>
+                </button>
+
+                <!-- شناجات وجسور (SF-style) -->
+                <button class="app-tile tile-struct" onclick="openTool('build', 'beam')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2.5" y="5.5" width="19" height="6.5" rx="1.5" fill="currentColor" fill-opacity="0.28"/>
+                            <rect x="4.5" y="12" width="4" height="8" rx="0.8" fill="currentColor" fill-opacity="0.16"/>
+                            <rect x="15.5" y="12" width="4" height="8" rx="0.8" fill="currentColor" fill-opacity="0.16"/>
+                            <line x1="5" y1="8.8" x2="19" y2="8.8" stroke-dasharray="2.5 2" stroke-width="1.5" stroke-opacity="0.85"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">شناجات</span>
+                </button>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ======================================================== -->
+    <!-- 1. قسم الأشكال والقياسات الهندسية (عرض مفرد)              -->
+    <!-- ======================================================== -->
+    <section id="section-geom" class="content-card" style="display: none;">
+        
+        <div class="tool-topbar">
+            <div class="active-tool-header">
+                <div class="tool-squircle-badge badge-geom" id="geomHeaderBadge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" fill-opacity="0.2"/>
+                    </svg>
+                </div>
+                <div class="active-tool-badge" id="geomActiveTitle">حاسبة الشكل</div>
+            </div>
+            <button class="btn-back-home" onclick="goHome()">
+                <span>الرئيسية</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- رسالة الخطأ والتحقق -->
+        <div id="geomErrorBox" class="error-message"></div>
+
+        <!-- حقول الإدخال الهندسية -->
+        <div id="geomFieldsContainer" class="fields-container"></div>
+
+        <!-- أزرار العمليات الهندسية -->
+        <div class="action-row">
+            <button class="btn-action-primary btn-grad-geom" onclick="calculateCurrentShape()">احسب المساحة والقياسات</button>
+            <button class="btn-action-clear" onclick="clearGeomFields()">تفريغ</button>
+        </div>
+
+        <!-- صندوق النتائج الهندسية -->
+        <div id="geomResultsCard" class="results-box"></div>
+
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 2. قسم كميات البناء والباطون والحجر (عرض مفرد)            -->
+    <!-- ======================================================== -->
+    <section id="section-build" class="content-card" style="display: none;">
+        
+        <div class="tool-topbar">
+            <div class="active-tool-header">
+                <div class="tool-squircle-badge badge-concrete" id="buildHeaderBadge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="currentColor" fill-opacity="0.18"/>
+                    </svg>
+                </div>
+                <div class="active-tool-badge" id="buildActiveTitle">كميات البناء</div>
+            </div>
+            <button class="btn-back-home" onclick="goHome()">
+                <span>الرئيسية</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- رسالة الخطأ لقسم البناء -->
+        <div id="buildErrorBox" class="error-message"></div>
+
+        <!-- حاوية نماذج البناء والإنشاءات الـ 5 -->
+        <div id="buildFormsContainer" class="fields-container">
+
+            <!-- 2.1 نموذج الجدران والطوب -->
+            <div id="form-walls" class="fields-container">
+                <div class="fields-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="wall_len">طول الجدار</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">متر</span>
+                            <input type="text" inputmode="decimal" id="wall_len" placeholder="0.0" onfocus="activeTargetFieldId='wall_len'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="wall_h">ارتفاع الجدار</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">متر</span>
+                            <input type="text" inputmode="decimal" id="wall_h" placeholder="0.0" onfocus="activeTargetFieldId='wall_h'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fields-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="wall_doors">خصم مساحة الأبواب</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">م²</span>
+                            <input type="text" inputmode="decimal" id="wall_doors" placeholder="0.0" onfocus="activeTargetFieldId='wall_doors'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="wall_wins">خصم مساحة الشبابيك</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">م²</span>
+                            <input type="text" inputmode="decimal" id="wall_wins" placeholder="0.0" onfocus="activeTargetFieldId='wall_wins'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fields-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="wall_brick_type">مقاس حجر الطوب</label>
+                        <div class="field-input-box">
+                            <select id="wall_brick_type">
+                                <option value="40,20,10">طوب 10 (40 × 20 × 10 سم)</option>
+                                <option value="40,20,12">طوب 12 (40 × 20 × 12 سم)</option>
+                                <option value="40,20,15" selected>طوب 15 (40 × 20 × 15 سم)</option>
+                                <option value="40,20,20">طوب 20 (40 × 20 × 20 سم)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="wall_waste">نسبة الهدر والكسر</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">%</span>
+                            <input type="text" inputmode="decimal" id="wall_waste" value="5" placeholder="0.0" onfocus="activeTargetFieldId='wall_waste'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    يتم احتساب سمك المونة الإسمنتية تلقائياً (1.5 سم) لتقدير عدد أكياس الإسمنت والرمل بدقة واقعية.
+                </div>
+            </div>
+
+            <!-- 2.2 نموذج السقف المصمت (العقدة) -->
+            <div id="form-solid" class="fields-container" style="display: none;">
+                <div class="fields-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="solid_len">طول السقف</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">متر</span>
+                            <input type="text" inputmode="decimal" id="solid_len" placeholder="0.0" onfocus="activeTargetFieldId='solid_len'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="solid_wid">عرض السقف</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">متر</span>
+                            <input type="text" inputmode="decimal" id="solid_wid" placeholder="0.0" onfocus="activeTargetFieldId='solid_wid'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fields-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="solid_thick">سماكة العقدة</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">سم</span>
+                            <input type="text" inputmode="decimal" id="solid_thick" placeholder="0.0" onfocus="activeTargetFieldId='solid_thick'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="solid_waste">نسبة الهدر والطوبار</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">%</span>
+                            <input type="text" inputmode="decimal" id="solid_waste" value="4" placeholder="0.0" onfocus="activeTargetFieldId='solid_waste'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub-mode-row">
+                    <button class="sub-mode-btn active" id="solidBeamToggle-no" onclick="setSolidBeamMode(false)">بدون جسور ساقطة</button>
+                    <button class="sub-mode-btn" id="solidBeamToggle-yes" onclick="setSolidBeamMode(true)">+ إضافة جسور ساقطة</button>
+                </div>
+
+                <div id="solidBeamInputs" class="fields-grid-3" style="display: none;">
+                    <div class="field-group">
+                        <label class="field-label" for="beam_len">أطوال الجسور (م)</label>
+                        <input type="text" inputmode="decimal" id="beam_len" placeholder="0.0" class="compact-input" onfocus="activeTargetFieldId='beam_len'" oninput="cleanNumberInput(this)">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="beam_w">عرض الجسر (سم)</label>
+                        <input type="text" inputmode="decimal" id="beam_w" placeholder="0.0" class="compact-input" onfocus="activeTargetFieldId='beam_w'" oninput="cleanNumberInput(this)">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="beam_drop">السقوط الصافي (سم)</label>
+                        <input type="text" inputmode="decimal" id="beam_drop" placeholder="0.0" class="compact-input" onfocus="activeTargetFieldId='beam_drop'" oninput="cleanNumberInput(this)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.3 نموذج سقف الريبس / الهوردي -->
+            <div id="form-rib" class="fields-container" style="display: none;">
+                <div class="fields-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="rib_len">طول السقف</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">متر</span>
+                            <input type="text" inputmode="decimal" id="rib_len" placeholder="0.0" onfocus="activeTargetFieldId='rib_len'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="rib_wid">عرض السقف</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">متر</span>
+                            <input type="text" inputmode="decimal" id="rib_wid" placeholder="0.0" onfocus="activeTargetFieldId='rib_wid'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fields-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="rib_total_thick">سماكة العقدة الكلية</label>
+                        <div class="field-input-box">
+                            <select id="rib_total_thick">
+                                <option value="25">25 سم (ريبس 17 + تكنة 8)</option>
+                                <option value="30" selected>30 سم (ريبس 24 + تكنة 6)</option>
+                                <option value="32">32 سم (ريبس 24 + تكنة 8)</option>
+                                <option value="35">35 سم (عقدات عريضة)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="rib_block_h">ارتفاع حجر الريبس</label>
+                        <div class="field-input-box">
+                            <select id="rib_block_h">
+                                <option value="14">ريبس 14 سم</option>
+                                <option value="17">ريبس 17 سم</option>
+                                <option value="20">ريبس 20 سم</option>
+                                <option value="24" selected>ريبس 24 سم</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="rib_waste">نسبة الهدر الكلية</label>
+                    <div class="field-input-box">
+                        <span class="field-unit-tag">%</span>
+                        <input type="text" inputmode="decimal" id="rib_waste" value="5" placeholder="0.0" onfocus="activeTargetFieldId='rib_waste'" oninput="cleanNumberInput(this)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.4 نموذج العناصر الإنشائية (أعمدة، قواعد، شناجات) -->
+            <div id="form-struct" class="fields-container" style="display: none;">
+
+                <!-- حقول الأعمدة -->
+                <div id="structBox-col" class="fields-container">
+                    <div class="sub-mode-row">
+                        <button class="sub-mode-btn active" id="colShape-rect" onclick="setColShape('rect')">عمود مستطيل / مربع</button>
+                        <button class="sub-mode-btn" id="colShape-circ" onclick="setColShape('circ')">عمود دائري (أسطواني)</button>
+                    </div>
+                    <div id="colRectInputs" class="fields-grid-2">
+                        <div class="field-group">
+                            <label class="field-label" for="col_w">عرض العمود</label>
+                            <div class="field-input-box">
+                                <span class="field-unit-tag">سم</span>
+                                <input type="text" inputmode="decimal" id="col_w" placeholder="0.0" onfocus="activeTargetFieldId='col_w'" oninput="cleanNumberInput(this)">
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="col_l">طول العمود</label>
+                            <div class="field-input-box">
+                                <span class="field-unit-tag">سم</span>
+                                <input type="text" inputmode="decimal" id="col_l" placeholder="0.0" onfocus="activeTargetFieldId='col_l'" oninput="cleanNumberInput(this)">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="colCircInputs" class="field-group" style="display: none;">
+                        <label class="field-label" for="col_dia">قطر العمود الدائري</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">سم</span>
+                            <input type="text" inputmode="decimal" id="col_dia" placeholder="0.0" onfocus="activeTargetFieldId='col_dia'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                    <div class="fields-grid-2">
+                        <div class="field-group">
+                            <label class="field-label" for="col_h">ارتفاع العمود</label>
+                            <div class="field-input-box">
+                                <span class="field-unit-tag">متر</span>
+                                <input type="text" inputmode="decimal" id="col_h" placeholder="0.0" onfocus="activeTargetFieldId='col_h'" oninput="cleanNumberInput(this)">
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="col_count">عدد الأعمدة</label>
+                            <div class="field-input-box">
+                                <span class="field-unit-tag">عمود</span>
+                                <input type="text" inputmode="decimal" id="col_count" placeholder="0.0" onfocus="activeTargetFieldId='col_count'" oninput="cleanNumberInput(this)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- حقول القواعد المنفصلة -->
+                <div id="structBox-foot" class="fields-container" style="display: none;">
+                    <div class="fields-grid-3">
+                        <div class="field-group">
+                            <label class="field-label" for="foot_l">طول القاعدة (م)</label>
+                            <input type="text" inputmode="decimal" id="foot_l" placeholder="0.0" class="compact-input" onfocus="activeTargetFieldId='foot_l'" oninput="cleanNumberInput(this)">
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="foot_w">عرض القاعدة (م)</label>
+                            <input type="text" inputmode="decimal" id="foot_w" placeholder="0.0" class="compact-input" onfocus="activeTargetFieldId='foot_w'" oninput="cleanNumberInput(this)">
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="foot_d">عمق القاعدة (سم)</label>
+                            <input type="text" inputmode="decimal" id="foot_d" placeholder="0.0" class="compact-input" onfocus="activeTargetFieldId='foot_d'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="foot_count">عدد القواعد المتطابقة</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">قاعدة</span>
+                            <input type="text" inputmode="decimal" id="foot_count" placeholder="0.0" onfocus="activeTargetFieldId='foot_count'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- حقول الشناجات والجسور -->
+                <div id="structBox-beam" class="fields-container" style="display: none;">
+                    <div class="fields-grid-3">
+                        <div class="field-group">
+                            <label class="field-label" for="sbeam_l">إجمالي الأطوال (م)</label>
+                            <input type="text" inputmode="decimal" id="sbeam_l" placeholder="0.0" class="compact-input" onfocus="activeTargetFieldId='sbeam_l'" oninput="cleanNumberInput(this)">
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="sbeam_w">عرض الشناج (سم)</label>
+                            <input type="text" inputmode="decimal" id="sbeam_w" placeholder="0.0" class="compact-input" onfocus="activeTargetFieldId='sbeam_w'" oninput="cleanNumberInput(this)">
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="sbeam_h">ارتفاع الشناج (سم)</label>
+                            <input type="text" inputmode="decimal" id="sbeam_h" placeholder="0.0" class="compact-input" onfocus="activeTargetFieldId='sbeam_h'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="struct_waste">نسبة الهدر والزيادة الميدانية</label>
+                    <div class="field-input-box">
+                        <span class="field-unit-tag">%</span>
+                        <input type="text" inputmode="decimal" id="struct_waste" value="4" placeholder="0.0" onfocus="activeTargetFieldId='struct_waste'" oninput="cleanNumberInput(this)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.5 نموذج حجر البناء والواجهات -->
+            <div id="form-stone" class="fields-container" style="display: none;">
+                <div class="fields-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="stone_l">طول الواجهة أو الجدار</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">متر</span>
+                            <input type="text" inputmode="decimal" id="stone_l" placeholder="0.0" onfocus="activeTargetFieldId='stone_l'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="stone_h">ارتفاع الواجهة</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">متر</span>
+                            <input type="text" inputmode="decimal" id="stone_h" placeholder="0.0" onfocus="activeTargetFieldId='stone_h'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fields-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="stone_openings">خصم مساحة الفتحات</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">م²</span>
+                            <input type="text" inputmode="decimal" id="stone_openings" placeholder="0.0" onfocus="activeTargetFieldId='stone_openings'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="stone_course_h">ارتفاع المدماك القياسي</label>
+                        <div class="field-input-box">
+                            <select id="stone_course_h">
+                                <option value="25" selected>مدماك 25 سم (قياسي بلدي)</option>
+                                <option value="30">مدماك 30 سم</option>
+                                <option value="12.5">مدماك 12.5 سم (شحاطات)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fields-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="stone_corners">عدد الزوايا / السلاح</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">زاوية</span>
+                            <input type="text" inputmode="decimal" id="stone_corners" placeholder="0.0" onfocus="activeTargetFieldId='stone_corners'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="stone_backing_thick">سماكة الباطون خلف الحجر</label>
+                        <div class="field-input-box">
+                            <span class="field-unit-tag">سم</span>
+                            <input type="text" inputmode="decimal" id="stone_backing_thick" placeholder="0.0" onfocus="activeTargetFieldId='stone_backing_thick'" oninput="cleanNumberInput(this)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="stone_waste">نسبة هدر ونقش الحجر</label>
+                    <div class="field-input-box">
+                        <span class="field-unit-tag">%</span>
+                        <input type="text" inputmode="decimal" id="stone_waste" value="5" placeholder="0.0" onfocus="activeTargetFieldId='stone_waste'" oninput="cleanNumberInput(this)">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- أزرار العمليات لقسم البناء -->
+        <div class="action-row">
+            <button class="btn-action-primary btn-grad-concrete" id="buildPrimaryCalcBtn" onclick="calculateCurrentBuildSection()">احسب الكميات المطلوبة</button>
+            <button class="btn-action-clear" onclick="clearCurrentBuildFields()">تفريغ</button>
+        </div>
+
+        <!-- صندوق النتائج لقسم البناء -->
+        <div id="buildResultsCard" class="results-box"></div>
+
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 3. قسم كشف الكميات والتكاليف (BOQ)                         -->
+    <!-- ======================================================== -->
+    <section id="section-boq" class="content-card" style="display: none;">
+        
+        <div class="tool-topbar">
+            <div class="active-tool-header">
+                <div class="tool-squircle-badge badge-geom">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                    </svg>
+                </div>
+                <div class="active-tool-badge">كشف الكميات (BOQ)</div>
+            </div>
+            <button class="btn-back-home" onclick="goHome()">
+                <span>الرئيسية</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- بطاقات المؤشرات السريعة الفاتحة -->
+        <div class="boq-kpi-grid">
+            <div class="boq-kpi-card">
+                <span class="boq-kpi-label">إجمالي الباطون (خرسانة)</span>
+                <span class="boq-kpi-val"><span id="kpiTotalConcrete">0</span> كوب</span>
+            </div>
+            <div class="boq-kpi-card">
+                <span class="boq-kpi-label">إجمالي حجر الطوب</span>
+                <span class="boq-kpi-val"><span id="kpiTotalBricks">0</span> طوبة</span>
+            </div>
+            <div class="boq-kpi-card">
+                <span class="boq-kpi-label">حجر الريبس الهوردي</span>
+                <span class="boq-kpi-val"><span id="kpiTotalRib">0</span> حبة</span>
+            </div>
+            <div class="boq-kpi-card">
+                <span class="boq-kpi-label">حجر البناء والواجهات</span>
+                <span class="boq-kpi-val"><span id="kpiTotalStone">0</span> م²</span>
+            </div>
+        </div>
+
+        <div class="boq-total-banner">
+            <span class="boq-kpi-label">التكلفة التقديرية الإجمالية للمشروع</span>
+            <span class="boq-kpi-val total-cost"><span id="kpiTotalCost">0</span> شيكل / عملة</span>
+        </div>
+
+        <!-- قسم تحديد أسعار المواد -->
+        <div class="pricing-section">
+            <div class="pricing-section-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+                </svg>
+                <span>تحديد أسعار المواد لحساب التكلفة التقديرية (اختياري)</span>
+            </div>
+            <div class="fields-grid-2">
+                <div class="field-group">
+                    <label class="field-label" for="price_concrete">سعر كوب الباطون (م³)</label>
+                    <input type="text" inputmode="decimal" id="price_concrete" value="320" placeholder="0.0" class="compact-input" oninput="cleanNumberInput(this); renderBoqTable();">
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="price_bricks">سعر الألف طوبة</label>
+                    <input type="text" inputmode="decimal" id="price_bricks" value="2600" placeholder="0.0" class="compact-input" oninput="cleanNumberInput(this); renderBoqTable();">
+                </div>
+            </div>
+            <div class="fields-grid-2">
+                <div class="field-group">
+                    <label class="field-label" for="price_rib">سعر حبة حجر الريبس</label>
+                    <input type="text" inputmode="decimal" id="price_rib" value="3.5" placeholder="0.0" class="compact-input" oninput="cleanNumberInput(this); renderBoqTable();">
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="price_stone">سعر متر حجر البناء (م²)</label>
+                    <input type="text" inputmode="decimal" id="price_stone" value="110" placeholder="0.0" class="compact-input" oninput="cleanNumberInput(this); renderBoqTable();">
+                </div>
+            </div>
+        </div>
+
+        <!-- جدول بنود الكشف -->
+        <div class="boq-table-wrapper">
+            <table class="boq-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>البند والعنصر</th>
+                        <th>التصنيف</th>
+                        <th>الكمية</th>
+                        <th>الوحدة</th>
+                        <th>التكلفة</th>
+                        <th>حذف</th>
+                    </tr>
+                </thead>
+                <tbody id="boqTableBody">
+                    <!-- تعبئة تلقائية بالجافاسكربت -->
+                </tbody>
+            </table>
+            <div id="boqEmptyMessage" class="empty-boq-msg">
+                لم تقم بإضافة أي بند بعد. احسب أي كمية واضغط على "أضف للجدول التجميعي" لتجميع كميات وتكاليف المشروع هنا.
+            </div>
+        </div>
+
+        <!-- أزرار الإجراءات على الكشف -->
+        <div class="boq-actions-bar">
+            <button class="btn-boq-action danger" onclick="clearBoqItems()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                </svg>
+                <span>مسح الكشف</span>
+            </button>
+            <button class="btn-boq-action primary" onclick="printOrExportReport()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 6 2 18 2 18 9"/>
+                    <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+                    <rect x="6" y="14" width="12" height="8"/>
+                </svg>
+                <span>طباعة أو حفظ PDF</span>
+            </button>
+        </div>
+
+    </section>
+
+</div>
+
+<!-- ======================================================== -->
+<!-- نافذة الآلة الحاسبة المنبثقة الذكية الفاتحة               -->
+<!-- ======================================================== -->
+<div id="calcModal" class="calc-modal-overlay" onclick="closeModalOnOutside(event)">
+    <div class="calc-popup-card">
+        
+        <div class="calc-header">
+            <div class="calc-title-box">
+                <div class="calc-modal-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                        <rect x="4" y="2" width="16" height="20" rx="2" />
+                        <line x1="8" y1="6" x2="16" y2="6" />
+                        <path d="M16 10h.01M12 10h.01M8 10h.01M16 14h.01M12 14h.01M8 14h.01M16 18h.01M12 18h.01M8 18h.01" />
+                    </svg>
+                </div>
+                <span>الآلة الحاسبة</span>
+            </div>
+            <button class="calc-close-btn" onclick="closeCalcModal()">✕</button>
+        </div>
+
+        <div class="calc-screen">
+            <div id="calcSubExpr" class="calc-sub-text"></div>
+            <div id="calcDisplay" class="calc-main-num">0</div>
+        </div>
+
+        <div class="calc-grid">
+            <button class="c-btn c-op" onclick="calcOp('÷')">÷</button>
+            <button class="c-btn c-op" onclick="calcPercent()">%</button>
+            <button class="c-btn c-num" onclick="calcBackspace()">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 4H8l-7 8 7 8h13a2 2 0 002-2V6a2 2 0 00-2-2zM18 9l-6 6M12 9l6 6"/>
+                </svg>
+            </button>
+            <button class="c-btn c-clear" onclick="calcClear()">C</button>
+
+            <button class="c-btn c-op" onclick="calcOp('×')">×</button>
+            <button class="c-btn c-num" onclick="calcDigit('9')">9</button>
+            <button class="c-btn c-num" onclick="calcDigit('8')">8</button>
+            <button class="c-btn c-num" onclick="calcDigit('7')">7</button>
+
+            <button class="c-btn c-op" onclick="calcOp('-')">-</button>
+            <button class="c-btn c-num" onclick="calcDigit('6')">6</button>
+            <button class="c-btn c-num" onclick="calcDigit('5')">5</button>
+            <button class="c-btn c-num" onclick="calcDigit('4')">4</button>
+
+            <button class="c-btn c-op" onclick="calcOp('+')">+</button>
+            <button class="c-btn c-num" onclick="calcDigit('3')">3</button>
+            <button class="c-btn c-num" onclick="calcDigit('2')">2</button>
+            <button class="c-btn c-num" onclick="calcDigit('1')">1</button>
+
+            <button class="c-btn c-equal" onclick="calcEquals()">=</button>
+            <button class="c-btn c-num" onclick="calcDot()">.</button>
+            <button class="c-btn c-num" onclick="calcDigit('0')">0</button>
+            <button class="c-btn c-num" onclick="calcNegate()">±</button>
+        </div>
+
+        <button class="calc-insert-btn" onclick="insertCalcResultToActiveField()">
+            <span>+ إدراج الناتج في الحقل</span>
+        </button>
+
+    </div>
+</div>
+
+<!-- صندوق الإشعار السريع (Toast) -->
+<div id="toastNotification" class="toast-box">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+        <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+        <polyline points="22 4 12 14.01 9 11.01"/>
+    </svg>
+    <span id="toastMsg">تمت الإضافة بنجاح</span>
+</div>
+
+<!-- شريط تثبيت التطبيق العائم للهواتف الذكية (Android & iOS) -->
+<div id="pwaInstallBanner" class="pwa-install-banner" role="region" aria-label="تثبيت التطبيق">
+    <div class="pwa-banner-row">
+        <div class="pwa-banner-info">
+            <div class="pwa-banner-badge">JH</div>
+            <div class="pwa-banner-text">
+                <div class="pwa-banner-title">تثبيت التطبيق</div>
+                <div class="pwa-banner-sub" id="pwaBannerSub">أضف حاسبة القياسات والبناء لشاشة هاتفك للعمل بدون إنترنت</div>
+            </div>
+        </div>
+        <div class="pwa-banner-actions">
+            <button class="btn-pwa-install" id="pwaInstallActionBtn" onclick="triggerPwaInstall()">تثبيت التطبيق</button>
+            <button class="btn-pwa-dismiss" onclick="dismissPwaBanner()" aria-label="إغلاق">✕</button>
+        </div>
+    </div>
+    <div id="pwaIosInstructions" class="pwa-ios-guide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+        </svg>
+        <span>للتثبيت على آيفون: اضغط على زر <b>المشاركة (Share)</b> في الأسفل ثم اختر <b>"إضافة إلى الصفحة الرئيسية"</b>.</span>
+    </div>
+</div>
+
+<script>
+    /* ======================================================== */
+    /* حالة التطبيق العامة والتنقل بين الرئيسية والأدوات         */
+    /* ======================================================== */
+    let currentView = 'home'; // 'home' | 'geom' | 'build' | 'boq'
+    let currentGeomShape = 'square';
+    let triangleSubMode = 'heron';
+    let circleSubMode = 'radius';
+    let squareSubMode = 'side';
+    let cylinderSubMode = 'closed';
+
+    let currentBuildTab = 'walls'; // 'walls' | 'solid' | 'rib' | 'struct' | 'stone'
+    let currentStructElement = 'col'; // 'col' | 'foot' | 'beam'
+    let colShape = 'rect'; // 'rect' | 'circ'
+    let solidHasBeams = false;
+
+    let activeTargetFieldId = null;
+    let boqItems = [];
+
+    const toolTitles = {
+        square: 'حاسبة المربع',
+        rect: 'حاسبة المستطيل',
+        triangle: 'حاسبة المثلث',
+        circle: 'حاسبة الدائرة',
+        arc_calc: 'حاسبة القوس والسهم',
+        cylinder: 'حاسبة الأسطوانة (3D)',
+        box: 'حاسبة المكعب والمتوازي (3D)',
+        walls: 'كميات الجدران والطوب',
+        solid: 'كميات السقف المصمت (عقدة)',
+        rib: 'كميات سقف الريبس (الهوردي)',
+        stone: 'كميات حجر البناء والواجهات',
+        col: 'كميات باطون الأعمدة',
+        foot: 'كميات باطون القواعد',
+        beam: 'كميات باطون الشناجات والجسور'
+    };
+
+    const toolHeaderSvgs = {
+        square: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" fill-opacity="0.2"/></svg>`,
+        rect: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.8" fill="currentColor" fill-opacity="0.2"/></svg>`,
+        triangle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 4.3a1.85 1.85 0 0 1 3.2 0l7.5 13a1.85 1.85 0 0 1-1.6 2.7H4.5a1.85 1.85 0 0 1-1.6-2.7l7.5-13z" fill="currentColor" fill-opacity="0.2"/></svg>`,
+        circle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" fill="currentColor" fill-opacity="0.2"/><line x1="12" y1="12" x2="19.5" y2="7.6" stroke-width="1.9"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>`,
+        arc_calc: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5a9.5 9.5 0 0 1 18 0H3z" fill="currentColor" fill-opacity="0.22"/></svg>`,
+        cylinder: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.2v11.6c0 1.66 3.13 3 7 3s7-1.34 7-3V6.2" fill="currentColor" fill-opacity="0.16"/><ellipse cx="12" cy="6.2" rx="7" ry="2.8" fill="currentColor" fill-opacity="0.3"/></svg>`,
+        box: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 20.5 7.8 12 12.6 3.5 7.8" fill="currentColor" fill-opacity="0.32"/><path d="M20.5 16.4V7.8L12 3 3.5 7.8v8.6L12 21.2l8.5-4.8z"/><polyline points="3.5 7.8 12 12.6 20.5 7.8"/><line x1="12" y1="21.2" x2="12" y2="12.6"/></svg>`,
+        walls: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="currentColor" fill-opacity="0.18"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="3" y1="14.5" x2="21" y2="14.5"/><line x1="12" y1="4.5" x2="12" y2="9.5"/><line x1="8.5" y1="9.5" x2="8.5" y2="14.5"/><line x1="15.5" y1="9.5" x2="15.5" y2="14.5"/></svg>`,
+        solid: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 4.5 21.5 9.5 12 14.5 2.5 9.5" fill="currentColor" fill-opacity="0.32"/><polygon points="12 4.5 21.5 9.5 12 14.5 2.5 9.5"/><polyline points="2.5 13.5 12 18.5 21.5 13.5"/></svg>`,
+        rib: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h19v3.5h-2.2v8h-2.6v-8h-3.4v8h-2.6v-8H7.3v8H4.7v-8H2.5V6z" fill="currentColor" fill-opacity="0.28"/></svg>`,
+        stone: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="currentColor" fill-opacity="0.18"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="3" y1="14.5" x2="21" y2="14.5"/><line x1="14" y1="4.5" x2="14" y2="9.5"/><line x1="9.5" y1="9.5" x2="9.5" y2="14.5"/></svg>`,
+        col: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3.5" width="8" height="17" rx="1.5" fill="currentColor" fill-opacity="0.24"/><line x1="5.5" y1="3.5" x2="18.5" y2="3.5"/><line x1="5.5" y1="20.5" x2="18.5" y2="20.5"/></svg>`,
+        foot: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="3" width="5" height="8.5" rx="0.8" fill="currentColor" fill-opacity="0.24"/><path d="M6.5 11.5h11l2.5 4.5H4l2.5-4.5z" fill="currentColor" fill-opacity="0.16"/><rect x="3" y="16" width="18" height="4.5" rx="1.4" fill="currentColor" fill-opacity="0.3"/></svg>`,
+        beam: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="6.5" rx="1.5" fill="currentColor" fill-opacity="0.28"/><rect x="4.5" y="12" width="4" height="8" rx="0.8" fill="currentColor" fill-opacity="0.16"/><rect x="15.5" y="12" width="4" height="8" rx="0.8" fill="currentColor" fill-opacity="0.16"/></svg>`
+    };
+
+    window.onload = function() {
+        initTheme();
+        loadBoqFromStorage();
+        goHome();
+        initPwaSupport();
+    };
+
+    /* ======================================================== */
+    /* دعم تطبيق الويب التقدمي (PWA Service Worker & Install)   */
+    /* ======================================================== */
+    let deferredInstallPrompt = null;
+    let isIosDevice = false;
+
+    function initPwaSupport() {
+        // تسجيل Service Worker عبر Blob لدعم العمل بدون إنترنت
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+            try {
+                const swCode = `
+                    const CACHE_NAME = 'jh-calc-offline-v1';
+                    self.addEventListener('install', (event) => {
+                        self.skipWaiting();
+                    });
+                    self.addEventListener('activate', (event) => {
+                        event.waitUntil(self.clients.claim());
+                    });
+                    self.addEventListener('fetch', (event) => {
+                        if (event.request.method !== 'GET') return;
+                        event.respondWith(
+                            caches.open(CACHE_NAME).then((cache) => {
+                                return cache.match(event.request).then((cachedResponse) => {
+                                    const fetchPromise = fetch(event.request).then((networkResponse) => {
+                                        if (networkResponse && networkResponse.status === 200) {
+                                            cache.put(event.request, networkResponse.clone());
+                                        }
+                                        return networkResponse;
+                                    }).catch(() => cachedResponse);
+                                    return cachedResponse || fetchPromise;
+                                });
+                            })
+                        );
+                    });
+                `;
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                navigator.serviceWorker.register(swUrl).catch(() => {});
+            } catch (e) {}
+        }
+
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        let dismissed = false;
+        try {
+            dismissed = sessionStorage.getItem('jh_pwa_banner_dismissed') === '1';
+        } catch (e) {}
+
+        if (isStandalone || dismissed) return;
+
+        const ua = window.navigator.userAgent || '';
+        isIosDevice = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+        const isMobile = isIosDevice || /Android/i.test(ua);
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            showPwaBanner(false);
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            hidePwaBanner();
+            showToast('تم تثبيت التطبيق بنجاح على جهازك');
+        });
+
+        if (isIosDevice) {
+            setTimeout(() => showPwaBanner(true), 1200);
+        } else if (isMobile) {
+            setTimeout(() => {
+                if (!deferredInstallPrompt) {
+                    showPwaBanner(false);
+                }
+            }, 2500);
+        }
+    }
+
+    /* ======================================================== */
+    /* إدارة الوضع الليلي الدافئ (Warm Slate Gray Dark Mode)     */
+    /* ======================================================== */
+    function initTheme() {
+        try {
+            const savedTheme = localStorage.getItem('jh_calc_theme_mode');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const useDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+            applyTheme(useDark, false);
+        } catch (e) {
+            applyTheme(false, false);
+        }
+    }
+
+    function toggleDarkMode() {
+        const isCurrentlyDark = document.body.classList.contains('dark-mode');
+        applyTheme(!isCurrentlyDark, true);
+    }
+
+    function applyTheme(isDark, persist) {
+        document.body.classList.toggle('dark-mode', isDark);
+        const moonIcon = document.getElementById('themeIconMoon');
+        const sunIcon = document.getElementById('themeIconSun');
+        const metaTheme = document.getElementById('metaThemeColor');
+
+        if (moonIcon) moonIcon.style.display = isDark ? 'none' : 'block';
+        if (sunIcon) sunIcon.style.display = isDark ? 'block' : 'none';
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#1E293B' : '#2563EB');
+
+        if (persist) {
+            try {
+                localStorage.setItem('jh_calc_theme_mode', isDark ? 'dark' : 'light');
+            } catch (e) {}
+        }
+    }
+
+    function showPwaBanner(isIos) {
+        const banner = document.getElementById('pwaInstallBanner');
+        const iosBox = document.getElementById('pwaIosInstructions');
+        const actionBtn = document.getElementById('pwaInstallActionBtn');
+        if (!banner) return;
+
+        if (isIos) {
+            iosBox.style.display = 'flex';
+            actionBtn.innerText = 'طريقة التثبيت';
+        } else {
+            iosBox.style.display = 'none';
+            actionBtn.innerText = 'تثبيت التطبيق';
+        }
+        banner.classList.add('show');
+    }
+
+    function hidePwaBanner() {
+        const banner = document.getElementById('pwaInstallBanner');
+        if (banner) banner.classList.remove('show');
+    }
+
+    function dismissPwaBanner() {
+        hidePwaBanner();
+        try {
+            sessionStorage.setItem('jh_pwa_banner_dismissed', '1');
+        } catch (e) {}
+    }
+
+    async function triggerPwaInstall() {
+        if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const choiceResult = await deferredInstallPrompt.userChoice;
+            if (choiceResult && choiceResult.outcome === 'accepted') {
+                hidePwaBanner();
+            }
+            deferredInstallPrompt = null;
+            return;
+        }
+
+        if (isIosDevice) {
+            const iosBox = document.getElementById('pwaIosInstructions');
+            iosBox.style.display = 'flex';
+            showToast('اضغط على زر المشاركة بالأسفل ثم "إضافة إلى الصفحة الرئيسية"');
+        } else {
+            showToast('افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "الإضافة إلى الشاشة الرئيسية"');
+        }
+    }
+
+    // العودة إلى الشاشة الرئيسية (شبكة الأيقونات)
+    function goHome() {
+        currentView = 'home';
+        document.getElementById('view-home').style.display = 'flex';
+        document.getElementById('section-geom').style.display = 'none';
+        document.getElementById('section-build').style.display = 'none';
+        document.getElementById('section-boq').style.display = 'none';
+        const boqBtn = document.getElementById('topBoqBtn');
+        if (boqBtn) boqBtn.classList.remove('active');
+    }
+
+    // فتح أداة محددة من الشبكة الرئيسية
+    function openTool(category, itemKey) {
+        document.getElementById('view-home').style.display = 'none';
+        document.getElementById('section-boq').style.display = 'none';
+        const boqBtn = document.getElementById('topBoqBtn');
+        if (boqBtn) boqBtn.classList.remove('active');
+
+        if (category === 'geom') {
+            currentView = 'geom';
+            currentGeomShape = itemKey;
+            document.getElementById('section-geom').style.display = 'flex';
+            document.getElementById('section-build').style.display = 'none';
+            document.getElementById('geomActiveTitle').innerText = toolTitles[itemKey] || 'حاسبة هندسية';
+            const geomBadgeEl = document.getElementById('geomHeaderBadge');
+            if (geomBadgeEl && toolHeaderSvgs[itemKey]) {
+                geomBadgeEl.innerHTML = toolHeaderSvgs[itemKey];
+            }
+            hideGeomError();
+            hideGeomResults();
+            renderGeomFields();
+        } else if (category === 'build') {
+            currentView = 'build';
+            document.getElementById('section-geom').style.display = 'none';
+            document.getElementById('section-build').style.display = 'flex';
+            document.getElementById('buildActiveTitle').innerText = toolTitles[itemKey] || 'كميات البناء';
+
+            if (itemKey === 'col' || itemKey === 'foot' || itemKey === 'beam') {
+                switchBuildTab('struct');
+                setStructElement(itemKey);
+            } else {
+                switchBuildTab(itemKey);
+            }
+
+            // توحيد لون الشارة وأيقونتها والزر الأساسي حسب نوع البند
+            const isMasonry = itemKey === 'walls' || itemKey === 'stone';
+            const badgeEl = document.getElementById('buildHeaderBadge');
+            const calcBtnEl = document.getElementById('buildPrimaryCalcBtn');
+            if (badgeEl) {
+                badgeEl.className = `tool-squircle-badge ${isMasonry ? 'badge-masonry' : 'badge-concrete'}`;
+                if (toolHeaderSvgs[itemKey]) {
+                    badgeEl.innerHTML = toolHeaderSvgs[itemKey];
+                }
+            }
+            if (calcBtnEl) {
+                calcBtnEl.className = `btn-action-primary ${isMasonry ? 'btn-grad-masonry' : 'btn-grad-concrete'}`;
+            }
+        }
+    }
+
+    // فتح شاشة كشف الكميات (BOQ) من الشريط العلوي
+    function openBoqView() {
+        currentView = 'boq';
+        document.getElementById('view-home').style.display = 'none';
+        document.getElementById('section-geom').style.display = 'none';
+        document.getElementById('section-build').style.display = 'none';
+        document.getElementById('section-boq').style.display = 'flex';
+        const boqBtn = document.getElementById('topBoqBtn');
+        if (boqBtn) boqBtn.classList.add('active');
+        updateBoqTotals();
+    }
+
+    // إشعار غير مزعج
+    function showToast(msg) {
+        const toast = document.getElementById('toastNotification');
+        const text = document.getElementById('toastMsg');
+        text.innerText = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2300);
+    }
+
+    // تنظيف المدخلات وتقييد الأرقام بعد الفاصلة بخانتين كحد أقصى
+    function cleanNumberInput(input) {
+        const arabicNums = '٠١٢٣٤٥٦٧٨٩';
+        const persianNums = '۰۱۲۳۴۵۶۷۸۹';
+        let val = input.value
+            .replace(/[٠-٩]/g, d => arabicNums.indexOf(d))
+            .replace(/[۰-۹]/g, d => persianNums.indexOf(d))
+            .replace(/,/g, '.');
+        val = val.replace(/[^0-9.]/g, '');
+        const parts = val.split('.');
+        if (parts.length > 2) {
+            val = parts[0] + '.' + parts.slice(1).join('');
+        }
+        if (val.includes('.')) {
+            const [intPart, decPart] = val.split('.');
+            val = intPart + '.' + decPart.slice(0, 2);
+        }
+        input.value = val;
+    }
+
+    // دالة التنسيق: خانتان كحد أقصى بعد الفاصلة
+    function fmt(num) {
+        if (num === null || num === undefined || isNaN(num)) return '0';
+        const rounded = Math.round((Number(num) + Number.EPSILON) * 100) / 100;
+        return parseFloat(rounded.toFixed(2)).toString();
+    }
+
+    function getFloat(id) {
+        const el = document.getElementById(id);
+        if (!el || el.value.trim() === '') return null;
+        const val = parseFloat(el.value);
+        return isNaN(val) ? null : val;
+    }
+
+    /* ======================================================== */
+    /* 1. منطق قسم الأشكال الهندسية والقياسات                   */
+    /* ======================================================== */
+    function renderGeomFields() {
+        const container = document.getElementById('geomFieldsContainer');
+        container.innerHTML = '';
+
+        if (currentGeomShape === 'square') {
+            container.innerHTML = `
+                <div class="mode-choice-row">
+                    <button class="mode-choice-btn ${squareSubMode === 'side' ? 'active' : ''}" onclick="setSquareMode('side')">طول الضلع</button>
+                    <button class="mode-choice-btn ${squareSubMode === 'diag' ? 'active' : ''}" onclick="setSquareMode('diag')">طول القطر</button>
+                </div>
+                ${squareSubMode === 'side' 
+                    ? makeGeomField('sq_side', 'طول الضلع', 'متر') 
+                    : makeGeomField('sq_diag', 'طول القطر الداخلي', 'متر')}
+            `;
+        } else if (currentGeomShape === 'rect') {
+            container.innerHTML = `
+                ${makeGeomField('rect_len', 'الطول', 'متر')}
+                ${makeGeomField('rect_wid', 'العرض', 'متر')}
+            `;
+        } else if (currentGeomShape === 'triangle') {
+            container.innerHTML = `
+                <div class="mode-choice-row">
+                    <button class="mode-choice-btn ${triangleSubMode === 'bh' ? 'active' : ''}" onclick="setTriMode('bh')">قاعدة + ارتفاع</button>
+                    <button class="mode-choice-btn ${triangleSubMode === 'heron' ? 'active' : ''}" onclick="setTriMode('heron')">3 أضلاع (هيرون)</button>
+                </div>
+                ${triangleSubMode === 'bh' 
+                    ? makeGeomField('tri_base', 'طول القاعدة', 'متر') + makeGeomField('tri_height', 'الارتفاع العمودي', 'متر')
+                    : makeGeomField('tri_a', 'الضلع الأول (A)', 'متر') + makeGeomField('tri_b', 'الضلع الثاني (B)', 'متر') + makeGeomField('tri_c', 'الضلع الثالث (C)', 'متر')}
+            `;
+        } else if (currentGeomShape === 'circle') {
+            container.innerHTML = `
+                <div class="mode-choice-row">
+                    <button class="mode-choice-btn ${circleSubMode === 'radius' ? 'active' : ''}" onclick="setCircleMode('radius')">نصف القطر (r)</button>
+                    <button class="mode-choice-btn ${circleSubMode === 'diameter' ? 'active' : ''}" onclick="setCircleMode('diameter')">القطر الكامل (d)</button>
+                </div>
+                ${circleSubMode === 'radius' 
+                    ? makeGeomField('circ_r', 'نصف القطر', 'متر')
+                    : makeGeomField('circ_d', 'القطر الكامل', 'متر')}
+            `;
+        } else if (currentGeomShape === 'arc_calc') {
+            container.innerHTML = `
+                ${makeGeomField('arc_chord', 'طول الوتر الأفقي (c)', 'متر')}
+                ${makeGeomField('arc_height', 'ارتفاع القوس / السهم (h)', 'متر')}
+            `;
+        } else if (currentGeomShape === 'cylinder') {
+            container.innerHTML = `
+                <div class="mode-choice-row">
+                    <button class="mode-choice-btn ${cylinderSubMode === 'closed' ? 'active' : ''}" onclick="setCylinderSubMode('closed')">مغلقة بالكامل</button>
+                    <button class="mode-choice-btn ${cylinderSubMode === 'open_top' ? 'active' : ''}" onclick="setCylinderSubMode('open_top')">خزان (مفتوح أعلى)</button>
+                    <button class="mode-choice-btn ${cylinderSubMode === 'pipe' ? 'active' : ''}" onclick="setCylinderSubMode('pipe')">مفرغة (أنبوب)</button>
+                </div>
+                ${makeGeomField('cyl_r', 'نصف قطر القاعدة (r)', 'متر')}
+                ${makeGeomField('cyl_h', 'ارتفاع الأسطوانة (h)', 'متر')}
+            `;
+        } else if (currentGeomShape === 'box') {
+            container.innerHTML = `
+                ${makeGeomField('box_l', 'الطول (L)', 'متر')}
+                ${makeGeomField('box_w', 'العرض (W)', 'متر')}
+                ${makeGeomField('box_h', 'الارتفاع (H)', 'متر')}
+            `;
+        }
+    }
+
+    function makeGeomField(id, label, unit, placeholder = '0.0') {
+        return `
+            <div class="field-group">
+                <label class="field-label" for="${id}">${label}</label>
+                <div class="field-input-box">
+                    <span class="field-unit-tag">${unit}</span>
+                    <input type="text" inputmode="decimal" id="${id}" placeholder="${placeholder}" 
+                           onfocus="activeTargetFieldId='${id}'" oninput="cleanNumberInput(this)">
+                </div>
+            </div>
+        `;
+    }
+
+    function setSquareMode(m) { squareSubMode = m; hideGeomResults(); renderGeomFields(); }
+    function setTriMode(m) { triangleSubMode = m; hideGeomResults(); renderGeomFields(); }
+    function setCircleMode(m) { circleSubMode = m; hideGeomResults(); renderGeomFields(); }
+    function setCylinderSubMode(m) { cylinderSubMode = m; hideGeomResults(); renderGeomFields(); }
+
+    function calculateCurrentShape() {
+        hideGeomError();
+        let rows = [];
+
+        if (currentGeomShape === 'square') {
+            if (squareSubMode === 'side') {
+                const s = getFloat('sq_side');
+                if (s === null || s <= 0) return showGeomError('يرجى إدخال طول ضلع صحيح أكبر من الصفر');
+                rows = [
+                    { label: 'المساحة الكلية', val: `${fmt(s * s)} م²`, hl: true },
+                    { label: 'المحيط', val: `${fmt(4 * s)} م` },
+                    { label: 'طول القطر', val: `${fmt(s * Math.SQRT2)} م` }
+                ];
+            } else {
+                const d = getFloat('sq_diag');
+                if (d === null || d <= 0) return showGeomError('يرجى إدخال طول قطر صحيح أكبر من الصفر');
+                const area = (d * d) / 2;
+                const s = d / Math.SQRT2;
+                rows = [
+                    { label: 'المساحة الكلية', val: `${fmt(area)} م²`, hl: true },
+                    { label: 'طول الضلع المحسوب', val: `${fmt(s)} م` },
+                    { label: 'المحيط', val: `${fmt(4 * s)} م` }
+                ];
+            }
+        } else if (currentGeomShape === 'rect') {
+            const l = getFloat('rect_len');
+            const w = getFloat('rect_wid');
+            if (l === null || w === null || l <= 0 || w <= 0) return showGeomError('يرجى إدخال الطول والعرض بقيم موجبة');
+            rows = [
+                { label: 'مساحة المستطيل', val: `${fmt(l * w)} م²`, hl: true },
+                { label: 'المحيط', val: `${fmt(2 * (l + w))} م` },
+                { label: 'طول القطر الداخلي', val: `${fmt(Math.sqrt(l * l + w * w))} م` }
+            ];
+        } else if (currentGeomShape === 'triangle') {
+            if (triangleSubMode === 'bh') {
+                const b = getFloat('tri_base');
+                const h = getFloat('tri_height');
+                if (b === null || h === null || b <= 0 || h <= 0) return showGeomError('يرجى إدخال القاعدة والارتفاع بقيم صحيحة');
+                rows = [{ label: 'مساحة المثلث', val: `${fmt(0.5 * b * h)} م²`, hl: true }];
+            } else {
+                const a = getFloat('tri_a'), b = getFloat('tri_b'), c = getFloat('tri_c');
+                if (!a || !b || !c || a <= 0 || b <= 0 || c <= 0) return showGeomError('يرجى إدخال أطوال الأضلاع الثلاثة بصورة صحيحة');
+                if (a + b <= c || a + c <= b || b + c <= a) return showGeomError('أطوال الأضلاع لا تحقق متباينة المثلث');
+                const s = (a + b + c) / 2;
+                const area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+                rows = [
+                    { label: 'المساحة (صيغة هيرون)', val: `${fmt(area)} م²`, hl: true },
+                    { label: 'المحيط الكلي', val: `${fmt(a + b + c)} م` }
+                ];
+            }
+        } else if (currentGeomShape === 'circle') {
+            let r = 0;
+            if (circleSubMode === 'radius') {
+                r = getFloat('circ_r');
+                if (r === null || r <= 0) return showGeomError('يرجى إدخال نصف القطر بشكل صحيح');
+            } else {
+                const d = getFloat('circ_d');
+                if (d === null || d <= 0) return showGeomError('يرجى إدخال القطر بشكل صحيح');
+                r = d / 2;
+            }
+            rows = [
+                { label: 'مساحة الدائرة', val: `${fmt(Math.PI * r * r)} م²`, hl: true },
+                { label: 'المحيط', val: `${fmt(2 * Math.PI * r)} م` },
+                { label: 'القطر الكامل', val: `${fmt(2 * r)} م` },
+                { label: 'نصف القطر', val: `${fmt(r)} م` }
+            ];
+        } else if (currentGeomShape === 'arc_calc') {
+            const c = getFloat('arc_chord'), h = getFloat('arc_height');
+            if (!c || !h || c <= 0 || h <= 0) return showGeomError('يرجى إدخال طول الوتر وارتفاع السهم بصورة موجبة');
+            const r = (h / 2) + ((c * c) / (8 * h));
+            const thetaRad = 4 * Math.atan((2 * h) / c);
+            const thetaDeg = thetaRad * (180 / Math.PI);
+            rows = [
+                { label: 'طول القوس المنحني (s)', val: `${fmt(r * thetaRad)} م`, hl: true },
+                { label: 'نصف قطر الدائرة (r)', val: `${fmt(r)} م` },
+                { label: 'القطر الكامل (d)', val: `${fmt(2 * r)} م` },
+                { label: 'زاوية القوس (θ)', val: `${fmt(thetaDeg)}°` },
+                { label: 'مساحة القطعة (بين الوتر والقوس)', val: `${fmt(0.5 * r * r * (thetaRad - Math.sin(thetaRad)))} م²` }
+            ];
+        } else if (currentGeomShape === 'cylinder') {
+            const r = getFloat('cyl_r'), h = getFloat('cyl_h');
+            if (!r || !h || r <= 0 || h <= 0) return showGeomError('يرجى إدخال نصف القطر والارتفاع');
+            const baseArea = Math.PI * r * r;
+            const lateralArea = 2 * Math.PI * r * h;
+            const vol = baseArea * h;
+            let totalA = lateralArea + (cylinderSubMode === 'closed' ? 2 * baseArea : (cylinderSubMode === 'open_top' ? baseArea : 0));
+            rows = [
+                { label: 'المساحة السطحية الكلية', val: `${fmt(totalA)} م²`, hl: true },
+                { label: 'الحجم الاستيعابي', val: `${fmt(vol)} م³`, hl: true },
+                { label: 'المساحة الجانبية فقط', val: `${fmt(lateralArea)} م²` }
+            ];
+        } else if (currentGeomShape === 'box') {
+            const l = getFloat('box_l'), w = getFloat('box_w'), h = getFloat('box_h');
+            if (!l || !w || !h || l <= 0 || w <= 0 || h <= 0) return showGeomError('يرجى إدخال الطول والعرض والارتفاع بقيم موجبة');
+            rows = [
+                { label: 'الحجم الكلي', val: `${fmt(l * w * h)} م³`, hl: true },
+                { label: 'المساحة السطحية الكلية', val: `${fmt(2 * (l * w + l * h + w * h))} م²` },
+                { label: 'محيط القاعدة', val: `${fmt(2 * (l + w))} م` }
+            ];
+        }
+
+        renderGeomResults(rows);
+    }
+
+    function renderGeomResults(rows) {
+        const card = document.getElementById('geomResultsCard');
+        card.className = 'results-box theme-geom';
+        let html = '';
+        rows.forEach(r => {
+            html += `
+                <div class="res-line">
+                    <span class="res-label">${r.label}</span>
+                    <span class="res-val ${r.hl ? 'highlight' : ''}">${r.val}</span>
+                </div>
+            `;
+        });
+        card.innerHTML = html;
+        card.style.display = 'flex';
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function clearGeomFields() {
+        hideGeomError();
+        hideGeomResults();
+        document.querySelectorAll('#geomFieldsContainer input').forEach(inp => inp.value = '');
+    }
+
+    function showGeomError(msg) {
+        const b = document.getElementById('geomErrorBox');
+        b.innerText = msg;
+        b.style.display = 'block';
+    }
+
+    function hideGeomError() {
+        document.getElementById('geomErrorBox').style.display = 'none';
+    }
+
+    function hideGeomResults() {
+        document.getElementById('geomResultsCard').style.display = 'none';
+    }
+
+    /* ======================================================== */
+    /* 2. منطق قسم كميات البناء والباطون والحجر                 */
+    /* ======================================================== */
+    function switchBuildTab(tab) {
+        currentBuildTab = tab;
+
+        document.getElementById('form-walls').style.display = tab === 'walls' ? 'flex' : 'none';
+        document.getElementById('form-solid').style.display = tab === 'solid' ? 'flex' : 'none';
+        document.getElementById('form-rib').style.display = tab === 'rib' ? 'flex' : 'none';
+        document.getElementById('form-struct').style.display = tab === 'struct' ? 'flex' : 'none';
+        document.getElementById('form-stone').style.display = tab === 'stone' ? 'flex' : 'none';
+
+        hideBuildResults();
+        hideBuildError();
+    }
+
+    function setSolidBeamMode(hasBeams) {
+        solidHasBeams = hasBeams;
+        document.getElementById('solidBeamToggle-no').classList.toggle('active', !hasBeams);
+        document.getElementById('solidBeamToggle-yes').classList.toggle('active', hasBeams);
+        document.getElementById('solidBeamInputs').style.display = hasBeams ? 'grid' : 'none';
+    }
+
+    function setStructElement(el) {
+        currentStructElement = el;
+        document.getElementById('structBox-col').style.display = el === 'col' ? 'flex' : 'none';
+        document.getElementById('structBox-foot').style.display = el === 'foot' ? 'flex' : 'none';
+        document.getElementById('structBox-beam').style.display = el === 'beam' ? 'flex' : 'none';
+        hideBuildResults();
+    }
+
+    function setColShape(shape) {
+        colShape = shape;
+        document.getElementById('colShape-rect').classList.toggle('active', shape === 'rect');
+        document.getElementById('colShape-circ').classList.toggle('active', shape === 'circ');
+        document.getElementById('colRectInputs').style.display = shape === 'rect' ? 'grid' : 'none';
+        document.getElementById('colCircInputs').style.display = shape === 'circ' ? 'flex' : 'none';
+    }
+
+    function calculateCurrentBuildSection() {
+        hideBuildError();
+        if (currentBuildTab === 'walls') calculateBuildWalls();
+        else if (currentBuildTab === 'solid') calculateBuildSolid();
+        else if (currentBuildTab === 'rib') calculateBuildRib();
+        else if (currentBuildTab === 'struct') calculateBuildStruct();
+        else if (currentBuildTab === 'stone') calculateBuildStone();
+    }
+
+    function calculateBuildWalls() {
+        const l = getFloat('wall_len'), h = getFloat('wall_h');
+        if (!l || !h || l <= 0 || h <= 0) return showBuildError('يرجى إدخال طول وارتفاع الجدار بصورة صحيحة');
+        const doors = getFloat('wall_doors') || 0;
+        const wins = getFloat('wall_wins') || 0;
+        const waste = getFloat('wall_waste') || 5;
+
+        const gross = l * h;
+        const netArea = Math.max(0, gross - (doors + wins));
+
+        const preset = document.getElementById('wall_brick_type').value.split(',').map(Number);
+        const bL = preset[0] / 100, bH = preset[1] / 100, bW = preset[2] / 100;
+
+        const effBrickArea = (bL + 0.015) * (bH + 0.015);
+        const pureCount = netArea / effBrickArea;
+        const totalBricks = Math.ceil(pureCount * (1 + waste / 100));
+
+        const factor = bW / 0.15;
+        const cementBags = Math.ceil(netArea * 0.20 * factor);
+        const sandM3 = netArea * 0.03 * factor;
+
+        renderBuildResults([
+            { label: 'عدد حجر الطوب المطلوب', val: `${totalBricks} طوبة`, hl: true },
+            { label: 'صافي مساحة الجدار', val: `${fmt(netArea)} م²` },
+            { label: 'الطوب الصافي (بدون هدر)', val: `${Math.ceil(pureCount)} طوبة` },
+            { label: 'أكياس إسمنت مقدرة (50 كغم)', val: `${cementBags} كيس` },
+            { label: 'رمل بناء مقدر', val: `${fmt(sandM3)} م³` }
+        ], {
+            name: `طوب جدار (${preset[2]} سم)`,
+            unit: 'طوبة',
+            qty: totalBricks,
+            cat: 'brick'
+        });
+    }
+
+    function calculateBuildSolid() {
+        const l = getFloat('solid_len'), w = getFloat('solid_wid'), thickCm = getFloat('solid_thick');
+        if (!l || !w || !thickCm || l <= 0 || w <= 0 || thickCm <= 0) return showBuildError('يرجى إدخال طول وعرض وسماكة السقف');
+        const waste = getFloat('solid_waste') || 4;
+
+        const area = l * w;
+        let pureVol = area * (thickCm / 100);
+
+        if (solidHasBeams) {
+            const bLen = getFloat('beam_len') || 0;
+            const bW = (getFloat('beam_w') || 0) / 100;
+            const bDrop = (getFloat('beam_drop') || 0) / 100;
+            pureVol += (bLen * bW * bDrop);
+        }
+
+        const totalVol = pureVol * (1 + waste / 100);
+
+        renderBuildResults([
+            { label: 'كمية الباطون الجاهز المطلوبة', val: `${fmt(totalVol)} كوب (م³)`, hl: true },
+            { label: 'مساحة السقف الإجمالية', val: `${fmt(area)} م²` },
+            { label: 'حجم الباطون الصافي الهندسي', val: `${fmt(pureVol)} كوب (م³)` }
+        ], {
+            name: `باطون سقف مصمت (سماكة ${thickCm} سم)`,
+            unit: 'كوب (م³)',
+            qty: parseFloat(fmt(totalVol)),
+            cat: 'concrete'
+        });
+    }
+
+    function calculateBuildRib() {
+        const l = getFloat('rib_len'), w = getFloat('rib_wid');
+        if (!l || !w || l <= 0 || w <= 0) return showBuildError('يرجى إدخال طول وعرض السقف');
+        const totalThick = parseFloat(document.getElementById('rib_total_thick').value) || 30;
+        const blockH = parseFloat(document.getElementById('rib_block_h').value) || 24;
+        const waste = getFloat('rib_waste') || 5;
+
+        const area = l * w;
+        const toppingThick = Math.max(5, totalThick - blockH);
+
+        const effectiveArea = area * 0.80;
+        const rawBlocks = effectiveArea * 7.5;
+        const totalBlocks = Math.ceil(rawBlocks * (1 + (waste * 0.7) / 100));
+
+        const totalSlabVol = area * (totalThick / 100);
+        const singleBlockVol = 0.40 * 0.20 * (blockH / 100);
+        let pureConcrete = Math.max(area * (toppingThick / 100), totalSlabVol - (rawBlocks * singleBlockVol));
+        pureConcrete = Math.max(pureConcrete, area * 0.17);
+
+        const totalConcrete = pureConcrete * (1 + waste / 100);
+
+        renderBuildResults([
+            { label: 'كمية باطون الأعصاب المطلوبة', val: `${fmt(totalConcrete)} كوب (م³)`, hl: true },
+            { label: 'عدد أحجار الريبس الهوردي', val: `${totalBlocks} حبة`, hl: true },
+            { label: 'مساحة السقف الكلية', val: `${fmt(area)} م²` },
+            { label: 'سماكة بلاطة التغطية (التكنة)', val: `${fmt(toppingThick)} سم` }
+        ], {
+            name: `باطون سقف ريبس (${totalThick} سم)`,
+            unit: 'كوب (م³)',
+            qty: parseFloat(fmt(totalConcrete)),
+            cat: 'concrete',
+            secondary: {
+                name: `حجر ريبس هوردي (${blockH} سم)`,
+                unit: 'حبة',
+                qty: totalBlocks,
+                cat: 'rib'
+            }
+        });
+    }
+
+    function calculateBuildStruct() {
+        const waste = getFloat('struct_waste') || 4;
+        let pureVol = 0;
+        let labelName = '';
+
+        if (currentStructElement === 'col') {
+            const h = getFloat('col_h'), count = getFloat('col_count');
+            if (!h || !count || h <= 0 || count <= 0) return showBuildError('يرجى إدخال ارتفاع وعدد الأعمدة');
+            if (colShape === 'rect') {
+                const w = (getFloat('col_w') || 0) / 100, l = (getFloat('col_l') || 0) / 100;
+                if (!w || !l || w <= 0 || l <= 0) return showBuildError('يرجى إدخال أبعاد العمود');
+                pureVol = (w * l * h) * count;
+                labelName = `باطون أعمدة مستطيلة (${count} عمود)`;
+            } else {
+                const dia = (getFloat('col_dia') || 0) / 100;
+                if (!dia || dia <= 0) return showBuildError('يرجى إدخال قطر العمود الدائري');
+                const r = dia / 2;
+                pureVol = (Math.PI * r * r * h) * count;
+                labelName = `باطون أعمدة دائرية (${count} عمود)`;
+            }
+        } else if (currentStructElement === 'foot') {
+            const l = getFloat('foot_l'), w = getFloat('foot_w'), d = (getFloat('foot_d') || 0) / 100, count = getFloat('foot_count');
+            if (!l || !w || !d || !count || l <= 0 || w <= 0 || d <= 0 || count <= 0) return showBuildError('يرجى إدخال أبعاد وعدد القواعد');
+            pureVol = (l * w * d) * count;
+            labelName = `باطون قواعد منفصلة (${count} قاعدة)`;
+        } else if (currentStructElement === 'beam') {
+            const l = getFloat('sbeam_l'), w = (getFloat('sbeam_w') || 0) / 100, h = (getFloat('sbeam_h') || 0) / 100;
+            if (!l || !w || !h || l <= 0 || w <= 0 || h <= 0) return showBuildError('يرجى إدخال أبعاد الشناجات');
+            pureVol = l * w * h;
+            labelName = `باطون شناجات وزنانير (${l} م.ط)`;
+        }
+
+        const totalVol = pureVol * (1 + waste / 100);
+
+        renderBuildResults([
+            { label: 'كمية باطون العنصر المطلوبة', val: `${fmt(totalVol)} كوب (م³)`, hl: true },
+            { label: 'الحجم الهندسي الصافي', val: `${fmt(pureVol)} كوب (م³)` }
+        ], {
+            name: labelName,
+            unit: 'كوب (م³)',
+            qty: parseFloat(fmt(totalVol)),
+            cat: 'concrete'
+        });
+    }
+
+    function calculateBuildStone() {
+        const l = getFloat('stone_l'), h = getFloat('stone_h');
+        if (!l || !h || l <= 0 || h <= 0) return showBuildError('يرجى إدخال طول وارتفاع الواجهة');
+        const openings = getFloat('stone_openings') || 0;
+        const waste = getFloat('stone_waste') || 5;
+        const courseH = parseFloat(document.getElementById('stone_course_h').value) || 25;
+        const corners = getFloat('stone_corners') || 0;
+        const backingThick = (getFloat('stone_backing_thick') || 7) / 100;
+
+        const grossArea = l * h;
+        const netArea = Math.max(0, grossArea - openings);
+        const totalStoneArea = netArea * (1 + waste / 100);
+
+        const courseCount = Math.ceil((h * 100) / courseH);
+        const cornerLength = corners * h;
+        const backingVol = netArea * backingThick * (1 + (waste / 100));
+
+        renderBuildResults([
+            { label: 'صافي مساحة حجر البناء المطلوبة', val: `${fmt(totalStoneArea)} م²`, hl: true },
+            { label: 'عدد المداميك المقدرة', val: `${courseCount} مدماك` },
+            { label: 'إجمالي أطوال زوايا الحجر (السلاح)', val: `${fmt(cornerLength)} م.ط` },
+            { label: 'كمية باطون الحشو والصب خلف الحجر', val: `${fmt(backingVol)} كوب (م³)` }
+        ], {
+            name: `حجر بناء واجهات (مدماك ${courseH} سم)`,
+            unit: 'م²',
+            qty: parseFloat(fmt(totalStoneArea)),
+            cat: 'stone',
+            secondary: {
+                name: `باطون حشو خلف الحجر (${fmt(backingThick * 100)} سم)`,
+                unit: 'كوب (م³)',
+                qty: parseFloat(fmt(backingVol)),
+                cat: 'concrete'
+            }
+        });
+    }
+
+    function renderBuildResults(rows, boqPayload) {
+        const card = document.getElementById('buildResultsCard');
+        const isMasonry = currentBuildTab === 'walls' || currentBuildTab === 'stone';
+        card.className = `results-box ${isMasonry ? 'theme-masonry' : 'theme-concrete'}`;
+        const primaryColor = isMasonry ? '#d97706' : '#1d4ed8';
+
+        let html = '';
+        rows.forEach(r => {
+            html += `
+                <div class="res-line">
+                    <span class="res-label">${r.label}</span>
+                    <span class="res-val ${r.hl ? 'highlight' : ''}">${r.val}</span>
+                </div>
+            `;
+        });
+
+        if (boqPayload) {
+            html += `
+                <button class="btn-add-boq" style="color:${primaryColor};" onclick='addPayloadToBoq(${JSON.stringify(boqPayload)})'>
+                    <span>+ أضف بند [${boqPayload.name}] للجدول التجميعي</span>
+                </button>
+            `;
+            if (boqPayload.secondary) {
+                html += `
+                    <button class="btn-add-boq secondary-boq" onclick='addPayloadToBoq(${JSON.stringify(boqPayload.secondary)})'>
+                        <span>+ أضف بند [${boqPayload.secondary.name}] للجدول التجميعي</span>
+                    </button>
+                `;
+            }
+        }
+
+        card.innerHTML = html;
+        card.style.display = 'flex';
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function clearCurrentBuildFields() {
+        hideBuildError();
+        hideBuildResults();
+        const activeForm = document.querySelector('#buildFormsContainer > div[style*="display: flex"], #buildFormsContainer > div:not([style*="display: none"])');
+        if (activeForm) {
+            activeForm.querySelectorAll('input').forEach(inp => inp.value = '');
+        }
+    }
+
+    function showBuildError(msg) {
+        const b = document.getElementById('buildErrorBox');
+        b.innerText = msg;
+        b.style.display = 'block';
+    }
+
+    function hideBuildError() {
+        document.getElementById('buildErrorBox').style.display = 'none';
+    }
+
+    function hideBuildResults() {
+        document.getElementById('buildResultsCard').style.display = 'none';
+    }
+
+    /* ======================================================== */
+    /* 3. منطق كشف الكميات والتكاليف (BOQ)                      */
+    /* ======================================================== */
+    function addPayloadToBoq(item) {
+        addBoqItem(item.name, item.unit, item.qty, item.cat);
+    }
+
+    function addBoqItem(name, unit, qty, cat) {
+        if (!qty || qty <= 0) return;
+        const newItem = {
+            id: Date.now() + Math.random(),
+            name: name,
+            unit: unit,
+            qty: parseFloat(fmt(qty)),
+            cat: cat
+        };
+        boqItems.push(newItem);
+        saveBoqToStorage();
+        renderBoqTable();
+        showToast(`تمت إضافة [${name}] إلى كشف الكميات`);
+    }
+
+    function removeBoqItem(id) {
+        boqItems = boqItems.filter(item => item.id !== id);
+        saveBoqToStorage();
+        renderBoqTable();
+    }
+
+    function clearBoqItems() {
+        if (boqItems.length === 0) return;
+        boqItems = [];
+        saveBoqToStorage();
+        renderBoqTable();
+        showToast('تم إفراغ كشف الكميات بالكامل');
+    }
+
+    function renderBoqTable() {
+        const tbody = document.getElementById('boqTableBody');
+        const emptyMsg = document.getElementById('boqEmptyMessage');
+        const badge = document.getElementById('boqBadge');
+
+        tbody.innerHTML = '';
+
+        if (boqItems.length === 0) {
+            emptyMsg.style.display = 'block';
+            badge.style.display = 'none';
+            updateBoqTotals();
+            return;
+        }
+
+        emptyMsg.style.display = 'none';
+        badge.innerText = boqItems.length;
+        badge.style.display = 'inline-block';
+
+        const pConcrete = parseFloat(document.getElementById('price_concrete').value) || 0;
+        const pBricks = parseFloat(document.getElementById('price_bricks').value) || 0;
+        const pRib = parseFloat(document.getElementById('price_rib').value) || 0;
+        const pStone = parseFloat(document.getElementById('price_stone').value) || 0;
+
+        boqItems.forEach((item, index) => {
+            let itemCost = 0;
+            if (item.cat === 'concrete') itemCost = item.qty * pConcrete;
+            else if (item.cat === 'brick') itemCost = (item.qty / 1000) * pBricks;
+            else if (item.cat === 'rib') itemCost = item.qty * pRib;
+            else if (item.cat === 'stone') itemCost = item.qty * pStone;
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${item.name}</td>
+                <td><span class="boq-tag">${getCatArabicName(item.cat)}</span></td>
+                <td>${fmt(item.qty)}</td>
+                <td>${item.unit}</td>
+                <td style="color:var(--accent-green);">${itemCost > 0 ? fmt(itemCost) : '-'}</td>
+                <td>
+                    <button class="btn-del-item" title="حذف" onclick="removeBoqItem(${item.id})">✕</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        updateBoqTotals();
+    }
+
+    function getCatArabicName(cat) {
+        if (cat === 'concrete') return 'باطون';
+        if (cat === 'brick') return 'طوب';
+        if (cat === 'rib') return 'ريبس';
+        if (cat === 'stone') return 'حجر';
+        return 'عام';
+    }
+
+    function updateBoqTotals() {
+        const pConcrete = parseFloat(document.getElementById('price_concrete').value) || 0;
+        const pBricks = parseFloat(document.getElementById('price_bricks').value) || 0;
+        const pRib = parseFloat(document.getElementById('price_rib').value) || 0;
+        const pStone = parseFloat(document.getElementById('price_stone').value) || 0;
+
+        let sumConcrete = 0, sumBricks = 0, sumRib = 0, sumStone = 0, totalCost = 0;
+
+        boqItems.forEach(item => {
+            if (item.cat === 'concrete') {
+                sumConcrete += item.qty;
+                totalCost += item.qty * pConcrete;
+            } else if (item.cat === 'brick') {
+                sumBricks += item.qty;
+                totalCost += (item.qty / 1000) * pBricks;
+            } else if (item.cat === 'rib') {
+                sumRib += item.qty;
+                totalCost += item.qty * pRib;
+            } else if (item.cat === 'stone') {
+                sumStone += item.qty;
+                totalCost += item.qty * pStone;
+            }
+        });
+
+        document.getElementById('kpiTotalConcrete').innerText = fmt(sumConcrete);
+        document.getElementById('kpiTotalBricks').innerText = fmt(sumBricks);
+        document.getElementById('kpiTotalRib').innerText = fmt(sumRib);
+        document.getElementById('kpiTotalStone').innerText = fmt(sumStone);
+        document.getElementById('kpiTotalCost').innerText = fmt(totalCost);
+    }
+
+    function saveBoqToStorage() {
+        try {
+            localStorage.setItem('contractor_unified_calc_items', JSON.stringify(boqItems));
+        } catch (e) {}
+    }
+
+    function loadBoqFromStorage() {
+        try {
+            const data = localStorage.getItem('contractor_unified_calc_items');
+            if (data) {
+                boqItems = JSON.parse(data);
+                renderBoqTable();
+            }
+        } catch (e) {
+            boqItems = [];
+        }
+    }
+
+    function printOrExportReport() {
+        openBoqView();
+        setTimeout(() => window.print(), 300);
+    }
+
+    /* ======================================================== */
+    /* 4. محرك الآلة الحاسبة المنبثقة الذكية                    */
+    /* ======================================================== */
+    let calcCurrent = '0';
+    let calcPrev = null;
+    let calcOperation = null;
+    let calcResetDisplay = false;
+
+    function openCalcModal(fieldId) {
+        if (fieldId) activeTargetFieldId = fieldId;
+        document.getElementById('calcModal').style.display = 'flex';
+    }
+
+    function closeCalcModal() {
+        document.getElementById('calcModal').style.display = 'none';
+    }
+
+    function closeModalOnOutside(e) {
+        if (e.target.id === 'calcModal') closeCalcModal();
+    }
+
+    function updateCalcScreen() {
+        document.getElementById('calcDisplay').innerText = calcCurrent;
+        document.getElementById('calcSubExpr').innerText = (calcPrev !== null && calcOperation !== null) ? `${calcPrev} ${calcOperation}` : '';
+    }
+
+    function calcDigit(digit) {
+        if (calcCurrent === '0' || calcResetDisplay) {
+            calcCurrent = digit;
+            calcResetDisplay = false;
+        } else {
+            if (calcCurrent.includes('.')) {
+                const decPart = calcCurrent.split('.')[1];
+                if (decPart && decPart.length >= 2) return;
+            }
+            calcCurrent += digit;
+        }
+        updateCalcScreen();
+    }
+
+    function calcDot() {
+        if (calcResetDisplay) {
+            calcCurrent = '0.';
+            calcResetDisplay = false;
+        } else if (!calcCurrent.includes('.')) {
+            calcCurrent += '.';
+        }
+        updateCalcScreen();
+    }
+
+    function calcNegate() {
+        if (calcCurrent !== '0') {
+            calcCurrent = calcCurrent.startsWith('-') ? calcCurrent.substring(1) : '-' + calcCurrent;
+            updateCalcScreen();
+        }
+    }
+
+    function calcPercent() {
+        let val = parseFloat(calcCurrent);
+        if (!isNaN(val)) {
+            calcCurrent = fmt(val / 100);
+            updateCalcScreen();
+        }
+    }
+
+    function calcBackspace() {
+        if (calcResetDisplay) return;
+        calcCurrent = calcCurrent.length > 1 ? calcCurrent.slice(0, -1) : '0';
+        updateCalcScreen();
+    }
+
+    function calcClear() {
+        calcCurrent = '0';
+        calcPrev = null;
+        calcOperation = null;
+        calcResetDisplay = false;
+        updateCalcScreen();
+    }
+
+    function calcOp(op) {
+        if (calcOperation !== null && !calcResetDisplay) calcEquals();
+        calcPrev = calcCurrent;
+        calcOperation = op;
+        calcResetDisplay = true;
+        updateCalcScreen();
+    }
+
+    function calcEquals() {
+        if (calcPrev === null || calcOperation === null) return;
+        const prev = parseFloat(calcPrev);
+        const curr = parseFloat(calcCurrent);
+        let res = 0;
+
+        switch (calcOperation) {
+            case '+': res = prev + curr; break;
+            case '-': res = prev - curr; break;
+            case '×': res = prev * curr; break;
+            case '÷': 
+                if (curr === 0) {
+                    calcCurrent = '0';
+                    calcPrev = null;
+                    calcOperation = null;
+                    calcResetDisplay = true;
+                    updateCalcScreen();
+                    return;
+                }
+                res = prev / curr; 
+                break;
+        }
+
+        calcCurrent = fmt(res);
+        calcPrev = null;
+        calcOperation = null;
+        calcResetDisplay = true;
+        updateCalcScreen();
+    }
+
+    function insertCalcResultToActiveField() {
+        const num = parseFloat(calcCurrent);
+        const valToInsert = isNaN(num) ? calcCurrent : fmt(num);
+        
+        let target = activeTargetFieldId ? document.getElementById(activeTargetFieldId) : null;
+
+        if (!target) {
+            const visibleInputs = Array.from(document.querySelectorAll('input[type="text"]')).filter(inp => inp.offsetParent !== null);
+            for (let inp of visibleInputs) {
+                if (inp.value.trim() === '') {
+                    target = inp;
+                    break;
+                }
+            }
+            if (!target && visibleInputs.length > 0) target = visibleInputs[0];
+        }
+
+        if (target) {
+            target.value = valToInsert;
+            target.focus();
+        }
+
+        closeCalcModal();
+    }
+</script>
+
+</body>
+</html>
