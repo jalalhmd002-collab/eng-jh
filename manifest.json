@@ -1,0 +1,19 @@
+{
+  "name": "حاسبة القياسات والبناء",
+  "short_name": "حاسبة البناء",
+  "description": "حاسبة الأشكال الهندسية وكميات البناء والباطون والطوب والحجر",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5f9",
+  "theme_color": "#2563EB",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
