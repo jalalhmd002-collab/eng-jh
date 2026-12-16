@@ -1,0 +1,522 @@
+/* ======================================================== */
+/* نافذة الآلة الحاسبة المنبثقة الذكية بنمط Apple iOS        */
+/* ======================================================== */
+.calc-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 14px;
+}
+
+.calc-popup-card {
+    background: var(--bg-card);
+    width: 100%;
+    max-width: 380px;
+    max-height: 94vh;
+    overflow-y: auto;
+    border-radius: 26px;
+    padding: 18px 16px 20px 16px;
+    border: 1px solid var(--border-card);
+    box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.24);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: fadeIn 0.2s ease;
+}
+
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.calc-close-btn {
+    width: 36px;
+    height: 36px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-card);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500 !important;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
+    touch-action: manipulation;
+}
+
+.calc-close-btn:active {
+    transform: scale(0.92);
+    background: #e2e8f0;
+}
+
+.calc-title-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.calc-modal-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(96, 165, 250, 0.92) 0%, rgba(37, 99, 235, 0.88) 50%, rgba(29, 78, 216, 0.96) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.45), inset 0 1.5px 1px rgba(255, 255, 255, 0.48);
+    position: relative;
+    overflow: hidden;
+}
+
+.calc-modal-badge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 52%);
+    pointer-events: none;
+}
+
+.calc-screen {
+    background: var(--bg-subtle);
+    border-radius: 18px;
+    padding: 14px 16px;
+    min-height: 88px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    border: 1px solid var(--border-card);
+}
+
+.calc-sub-text {
+    color: var(--text-muted);
+    font-size: 16px;
+    direction: ltr;
+    min-height: 20px;
+}
+
+.calc-main-num {
+    color: #059669;
+    font-size: 2.5rem;
+    font-weight: 700;
+    direction: ltr;
+    line-height: 1.15;
+    word-break: break-all;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.c-btn {
+    height: 54px;
+    border-radius: 14px;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    font-size: 22px;
+    font-weight: 500 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.12s, box-shadow 0.12s;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.c-btn:active {
+    transform: scale(0.92);
+}
+
+.c-num {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    color: #1E293B;
+    box-shadow: 0 3px 6px -1px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+}
+.c-num:active {
+    background: #f1f5f9;
+}
+
+body.dark-mode .c-num {
+    background: linear-gradient(180deg, #334155 0%, #273449 100%);
+    color: #F8FAFC;
+    border-color: #475569;
+    box-shadow: 0 3px 6px -1px rgba(15, 23, 42, 0.35);
+}
+
+.c-op {
+    background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%);
+    border-color: #bfdbfe;
+    color: #1D4ED8;
+    font-size: 1.38rem;
+    box-shadow: 0 3px 6px -1px rgba(37, 99, 235, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.c-op:active {
+    background: #bfdbfe;
+}
+
+body.dark-mode .c-op {
+    background: linear-gradient(145deg, rgba(37, 99, 235, 0.25) 0%, rgba(29, 78, 216, 0.35) 100%);
+    border-color: rgba(96, 165, 250, 0.35);
+    color: #93C5FD;
+    box-shadow: none;
+}
+
+.c-clear {
+    background: linear-gradient(145deg, #fff1f2 0%, #ffe4e6 100%);
+    color: #e11d48;
+    border-color: #fecdd3;
+    box-shadow: 0 3px 6px -1px rgba(225, 29, 72, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+body.dark-mode .c-clear {
+    background: linear-gradient(145deg, rgba(225, 29, 72, 0.22) 0%, rgba(190, 18, 60, 0.3) 100%);
+    border-color: rgba(251, 113, 133, 0.35);
+    color: #FDA4AF;
+    box-shadow: none;
+}
+
+.calc-sub-text {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    direction: ltr;
+    min-height: 18px;
+}
+
+.calc-main-num {
+    color: #059669;
+    font-size: 2.35rem;
+    font-weight: 700;
+    direction: ltr;
+    line-height: 1.15;
+    word-break: break-all;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.c-btn {
+    height: 52px;
+    border-radius: 14px;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    font-size: 1.28rem;
+    font-weight: 500 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.12s, box-shadow 0.12s;
+    user-select: none;
+    touch-action: manipulation;
+    position: relative;
+    overflow: hidden;
+}
+
+.c-btn:active {
+    transform: translateY(2px) scale(0.93);
+}
+
+.c-num {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.85) 100%);
+    color: #1E293B;
+    box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.08), inset 0 1.5px 1px #ffffff, inset 0 -1.5px 2px rgba(148, 163, 184, 0.15);
+}
+.c-num:active {
+    background: #f1f5f9;
+}
+
+.c-op {
+    background: linear-gradient(145deg, rgba(239, 246, 255, 0.92) 0%, rgba(219, 234, 254, 0.85) 100%);
+    border-color: rgba(191, 219, 254, 0.95);
+    color: #1D4ED8;
+    font-size: 24px;
+    box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
+}
+.c-op:active {
+    background: #bfdbfe;
+}
+
+.c-clear {
+    background: linear-gradient(145deg, rgba(255, 241, 242, 0.92) 0%, rgba(255, 228, 230, 0.85) 100%);
+    color: #e11d48;
+    border-color: rgba(254, 205, 211, 0.95);
+    box-shadow: 0 4px 10px -2px rgba(225, 29, 72, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
+}
+
+.c-equal {
+    background: linear-gradient(145deg, rgba(96, 165, 250, 0.92) 0%, rgba(37, 99, 235, 0.88) 50%, rgba(29, 78, 216, 0.96) 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.48), inset 0 1.5px 1px rgba(255, 255, 255, 0.48), inset 0 -2px 3px rgba(15, 23, 42, 0.2);
+    font-size: 25px;
+}
+
+.calc-insert-btn {
+    background: linear-gradient(145deg, rgba(52, 211, 153, 0.92) 0%, rgba(16, 185, 129, 0.88) 50%, rgba(5, 150, 105, 0.96) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.25px solid rgba(255, 255, 255, 0.45);
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+    border-radius: 15px;
+    height: 50px;
+    padding: 0 14px;
+    color: #ffffff;
+    font-size: 15.5px;
+    font-weight: 500 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px -4px rgba(16, 185, 129, 0.46), inset 0 1.5px 1px rgba(255, 255, 255, 0.48), inset 0 -2px 3px rgba(15, 23, 42, 0.22);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    touch-action: manipulation;
+    position: relative;
+    overflow: hidden;
+}
+
+.calc-insert-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 52%);
+    pointer-events: none;
+}
+
+.calc-insert-btn:active {
+    transform: translateY(2px) scale(0.96);
+}
+
+/* رسالة الإشعار التلقائية (Toast) */
+.toast-box {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #ffffff;
+    border: 1px solid #334155;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 99999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.toast-box.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ======================================================== */
+/* شريط تثبيت التطبيق العائم للهواتف (PWA Install Banner)     */
+/* ======================================================== */
+.pwa-install-banner {
+    position: fixed;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(130%);
+    width: calc(100% - 24px);
+    max-width: 480px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-radius: 22px;
+    padding: 12px 14px;
+    box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.22), 0 4px 12px -2px rgba(37, 99, 235, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9998;
+    transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.dark-mode .pwa-install-banner {
+    background: rgba(39, 52, 73, 0.96);
+    border-color: #475569;
+}
+
+body.dark-mode .pwa-banner-title {
+    color: #F8FAFC;
+}
+
+body.dark-mode .pwa-banner-sub {
+    color: #CBD5E1;
+}
+
+body.dark-mode .btn-pwa-dismiss {
+    background: #334155;
+    border-color: #475569;
+    color: #CBD5E1;
+}
+
+body.dark-mode .pwa-ios-guide {
+    background: rgba(37, 99, 235, 0.2);
+    border-color: rgba(96, 165, 250, 0.35);
+    color: #93C5FD;
+}
+
+.pwa-banner-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.pwa-banner-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.pwa-banner-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #60A5FA 0%, #2563EB 50%, #1D4ED8 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+}
+
+.pwa-banner-text {
+    min-width: 0;
+}
+
+.pwa-banner-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1E293B;
+    line-height: 1.3;
+}
+
+.pwa-banner-sub {
+    font-size: 0.74rem;
+    color: #64748b;
+    line-height: 1.35;
+}
+
+.pwa-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.btn-pwa-install {
+    background: linear-gradient(145deg, #60A5FA 0%, #2563EB 50%, #1D4ED8 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 9px 14px;
+    font-size: 0.84rem;
+    font-weight: 500 !important;
+    cursor: pointer;
+    box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    touch-action: manipulation;
+    white-space: nowrap;
+}
+
+.btn-pwa-install:active {
+    transform: scale(0.94);
+}
+
+.btn-pwa-dismiss {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.pwa-ios-guide {
+    display: none;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 8px 11px;
+    font-size: 0.78rem;
+    color: #1e40af;
+    line-height: 1.5;
+    align-items: center;
+    gap: 8px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* تنسيق خاص بالطباعة */
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0;
+    }
+    .header-bar, .tool-topbar, .action-row, .boq-actions-bar, .btn-del-item, .pricing-section, .pwa-install-banner {
+        display: none !important;
+    }
+    .app-container {
+        max-width: 100%;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+    .boq-table-wrapper {
+        border: 1px solid #ccc;
+    }
+    .boq-table th, .boq-table td {
+        color: #000000 !important;
+        border: 1px solid #ddd;
+    }
+}

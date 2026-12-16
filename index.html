@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- تشغيل كامل بدون إنترنت وتثبيت كتطبيق هاتف PWA -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="حاسبة القياسات والبناء">
+    <meta name="application-name" content="حاسبة القياسات والبناء">
+    <meta name="theme-color" id="metaThemeColor" content="#2563EB">
+
+    <link rel="icon" href="./icons/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" sizes="180x180">
+    <link rel="manifest" href="./manifest.json">
+
+    <title>حاسبة القياسات وكميات البناء الشاملة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/tools.css">
+    <link rel="stylesheet" href="./css/boq.css">
+    <link rel="stylesheet" href="./css/overlays.css">
+    <script defer src="./js/common.js"></script>
+    <script defer src="./js/tools.js"></script>
+    <script defer src="./js/geometry.js"></script>
+    <script defer src="./js/build-forms.js"></script>
+    <script defer src="./js/build.js"></script>
+    <script defer src="./js/build-calculations.js"></script>
+    <script defer src="./js/boq.js"></script>
+    <script defer src="./js/calculator.js"></script>
+    <script defer src="./js/pwa.js"></script>
+    <script defer src="./js/app.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- شريط الرأس العلوي مع أزرار الحاسبة و BOQ -->
+    <header class="header-bar">
+        <div class="header-title-box" onclick="goHome()">
+            <div class="header-icon"><img src="./icons/icon-192.png" alt="" width="44" height="44"></div>
+            <div class="header-text">
+                <h1>حاسبة القياسات والبناء</h1>
+                <p>الهندسة، الباطون، الطوب والحجر</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="header-theme-btn" id="themeToggleBtn" onclick="toggleDarkMode()" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل الوضع الليلي">
+                <!-- أيقونة القمر (الوضع النهاري -> التبديل لليلي) -->
+                <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <!-- أيقونة الشمس (الوضع الليلي -> التبديل للنهاري) -->
+                <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+            </button>
+            <button class="header-top-btn calc-btn" onclick="openCalcModal(null)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <rect x="4" y="2" width="16" height="20" rx="2"/>
+                    <line x1="8" y1="6" x2="16" y2="6"/>
+                    <path d="M16 10h.01M12 10h.01M8 10h.01M16 14h.01M12 14h.01M8 14h.01M16 18h.01M12 18h.01M8 18h.01"/>
+                </svg>
+                <span>الحاسبة</span>
+            </button>
+            <button class="header-top-btn boq-btn" id="topBoqBtn" onclick="openBoqView()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <path d="M9 11l3 3L22 4"/>
+                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                </svg>
+                <span>BOQ</span>
+                <span class="badge-count" id="boqBadge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ======================================================== -->
+    <!-- 0. الشاشة الرئيسية (أيقونات Apple iOS Squircle عصرية)     -->
+    <!-- ======================================================== -->
+    <main id="view-home" class="home-view">
+
+        <!-- المجموعة 1: الأشكال الهندسية 2D و 3D -->
+        <div class="home-category-group">
+            <div class="home-category-title">الأشكال الهندسية والمساحات</div>
+            <div class="tiles-grid">
+                
+                <!-- مربع (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'square')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" fill-opacity="0.16"/>
+                            <line x1="5" y1="19" x2="19" y2="5" stroke-dasharray="2.5 2.5" stroke-width="1.7" stroke-opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">مربع</span>
+                </button>
+
+                <!-- مستطيل (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'rect')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2.5" y="6" width="19" height="12" rx="2.8" fill="currentColor" fill-opacity="0.16"/>
+                            <path d="M6.5 14.5h11M6.5 13v3M17.5 13v3" stroke-width="1.6" stroke-opacity="0.85"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">مستطيل</span>
+                </button>
+
+                <!-- مثلث (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'triangle')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.4 4.3a1.85 1.85 0 0 1 3.2 0l7.5 13a1.85 1.85 0 0 1-1.6 2.7H4.5a1.85 1.85 0 0 1-1.6-2.7l7.5-13z" fill="currentColor" fill-opacity="0.16"/>
+                            <line x1="12" y1="5.5" x2="12" y2="19.5" stroke-dasharray="2 2.2" stroke-width="1.7" stroke-opacity="0.85"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">مثلث</span>
+                </button>
+
+                <!-- دائرة (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'circle')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="8.8" fill="currentColor" fill-opacity="0.16"/>
+                            <line x1="12" y1="12" x2="19.5" y2="7.6" stroke-width="1.9"/>
+                            <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">دائرة</span>
+                </button>
+
+                <!-- القوس والسهم (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'arc_calc')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 17.5a9.5 9.5 0 0 1 18 0H3z" fill="currentColor" fill-opacity="0.18"/>
+                            <line x1="12" y1="8.5" x2="12" y2="17.5" stroke-dasharray="2 2" stroke-width="1.7"/>
+                            <path d="M10 10.5L12 8.3l2 2.2" stroke-width="1.7"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">القوس والسهم</span>
+                </button>
+
+                <!-- أسطوانة 3D (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'cylinder')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 6.2v11.6c0 1.66 3.13 3 7 3s7-1.34 7-3V6.2" fill="currentColor" fill-opacity="0.12"/>
+                            <ellipse cx="12" cy="6.2" rx="7" ry="2.8" fill="currentColor" fill-opacity="0.28"/>
+                            <path d="M5 17.8c0 1.66 3.13 3 7 3s7-1.34 7-3"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">أسطوانة 3D</span>
+                </button>
+
+                <!-- مكعب / متوازي 3D (SF-style) -->
+                <button class="app-tile tile-geom" onclick="openTool('geom', 'box')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 3 20.5 7.8 12 12.6 3.5 7.8" fill="currentColor" fill-opacity="0.32"/>
+                            <polygon points="3.5 7.8 12 12.6 12 21.2 3.5 16.4" fill="currentColor" fill-opacity="0.14"/>
+                            <path d="M20.5 16.4V7.8L12 3 3.5 7.8v8.6L12 21.2l8.5-4.8z"/>
+                            <polyline points="3.5 7.8 12 12.6 20.5 7.8"/>
+                            <line x1="12" y1="21.2" x2="12" y2="12.6"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">مكعب 3D</span>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- المجموعة 2: الجدران، الأسقف، والحجر -->
+        <div class="home-category-group">
+            <div class="home-category-title">الجدران، الأسقف، والحجر</div>
+            <div class="tiles-grid">
+
+                <!-- جدران وطوب (SF-style) -->
+                <button class="app-tile tile-build" onclick="openTool('build', 'walls')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="currentColor" fill-opacity="0.15"/>
+                            <line x1="3" y1="9.5" x2="21" y2="9.5"/>
+                            <line x1="3" y1="14.5" x2="21" y2="14.5"/>
+                            <line x1="12" y1="4.5" x2="12" y2="9.5"/>
+                            <line x1="8.5" y1="9.5" x2="8.5" y2="14.5"/>
+                            <line x1="15.5" y1="9.5" x2="15.5" y2="14.5"/>
+                            <line x1="12" y1="14.5" x2="12" y2="19.5"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">جدران وطوب</span>
+                </button>
+
+                <!-- سقف مصمت (SF-style) -->
+                <button class="app-tile tile-build" onclick="openTool('build', 'solid')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 4.5 21.5 9.5 12 14.5 2.5 9.5" fill="currentColor" fill-opacity="0.32"/>
+                            <polygon points="2.5 9.5 12 14.5 12 18.5 2.5 13.5" fill="currentColor" fill-opacity="0.16"/>
+                            <polygon points="12 4.5 21.5 9.5 12 14.5 2.5 9.5"/>
+                            <polyline points="2.5 13.5 12 18.5 21.5 13.5"/>
+                            <line x1="2.5" y1="9.5" x2="2.5" y2="13.5"/>
+                            <line x1="12" y1="14.5" x2="12" y2="18.5"/>
+                            <line x1="21.5" y1="9.5" x2="21.5" y2="13.5"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">سقف مصمت</span>
+                </button>
+
+                <!-- سقف ريبس (SF-style) -->
+                <button class="app-tile tile-build" onclick="openTool('build', 'rib')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2.5 6h19v3.5h-2.2v8h-2.6v-8h-3.4v8h-2.6v-8H7.3v8H4.7v-8H2.5V6z" fill="currentColor" fill-opacity="0.28"/>
+                            <rect x="7.3" y="10.8" width="3.4" height="5.8" rx="0.8" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/>
+                            <rect x="13.3" y="10.8" width="3.4" height="5.8" rx="0.8" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">سقف ريبس</span>
+                </button>
+
+                <!-- حجر بناء (SF-style) -->
+                <button class="app-tile tile-build" onclick="openTool('build', 'stone')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="currentColor" fill-opacity="0.14"/>
+                            <line x1="3" y1="9.5" x2="21" y2="9.5"/>
+                            <line x1="3" y1="14.5" x2="21" y2="14.5"/>
+                            <line x1="14" y1="4.5" x2="14" y2="9.5"/>
+                            <line x1="9.5" y1="9.5" x2="9.5" y2="14.5"/>
+                            <line x1="15" y1="14.5" x2="15" y2="19.5"/>
+                            <line x1="6" y1="7" x2="11" y2="7" stroke-width="1.5" stroke-opacity="0.8"/>
+                            <line x1="12.5" y1="12" x2="18" y2="12" stroke-width="1.5" stroke-opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">حجر بناء</span>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- المجموعة 3: العناصر الإنشائية (أعمدة، قواعد، شناجات) -->
+        <div class="home-category-group">
+            <div class="home-category-title">الأعمدة، القواعد، والشناجات</div>
+            <div class="tiles-grid">
+
+                <!-- أعمدة خرسانية مسلحة (SF-style) -->
+                <button class="app-tile tile-struct" onclick="openTool('build', 'col')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="8" y="3.5" width="8" height="17" rx="1.5" fill="currentColor" fill-opacity="0.22"/>
+                            <line x1="5.5" y1="3.5" x2="18.5" y2="3.5"/>
+                            <line x1="5.5" y1="20.5" x2="18.5" y2="20.5"/>
+                            <line x1="10.4" y1="4.5" x2="10.4" y2="19.5" stroke-width="1.5" stroke-opacity="0.85"/>
+                            <line x1="13.6" y1="4.5" x2="13.6" y2="19.5" stroke-width="1.5" stroke-opacity="0.85"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">أعمدة</span>
+                </button>
+
+                <!-- قواعد منفصلة مدرجة (SF-style) -->
+                <button class="app-tile tile-struct" onclick="openTool('build', 'foot')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9.5" y="3" width="5" height="8.5" rx="0.8" fill="currentColor" fill-opacity="0.24"/>
+                            <path d="M6.5 11.5h11l2.5 4.5H4l2.5-4.5z" fill="currentColor" fill-opacity="0.16"/>
+                            <rect x="3" y="16" width="18" height="4.5" rx="1.4" fill="currentColor" fill-opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">قواعد</span>
+                </button>
+
+                <!-- شناجات وجسور (SF-style) -->
+                <button class="app-tile tile-struct" onclick="openTool('build', 'beam')">
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2.5" y="5.5" width="19" height="6.5" rx="1.5" fill="currentColor" fill-opacity="0.28"/>
+                            <rect x="4.5" y="12" width="4" height="8" rx="0.8" fill="currentColor" fill-opacity="0.16"/>
+                            <rect x="15.5" y="12" width="4" height="8" rx="0.8" fill="currentColor" fill-opacity="0.16"/>
+                            <line x1="5" y1="8.8" x2="19" y2="8.8" stroke-dasharray="2.5 2" stroke-width="1.5" stroke-opacity="0.85"/>
+                        </svg>
+                    </div>
+                    <span class="tile-label">شناجات</span>
+                </button>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ======================================================== -->
+    <!-- 1. قسم الأشكال والقياسات الهندسية (عرض مفرد)              -->
+    <!-- ======================================================== -->
+    <section id="section-geom" class="content-card" style="display: none;">
+        
+        <div class="tool-topbar">
+            <div class="active-tool-header">
+                <div class="tool-squircle-badge badge-geom" id="geomHeaderBadge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" fill-opacity="0.2"/>
+                    </svg>
+                </div>
+                <div class="active-tool-badge" id="geomActiveTitle">حاسبة الشكل</div>
+            </div>
+            <button class="btn-back-home" onclick="goHome()">
+                <span>الرئيسية</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- رسالة الخطأ والتحقق -->
+        <div id="geomErrorBox" class="error-message"></div>
+
+        <!-- حقول الإدخال الهندسية -->
+        <div id="geomFieldsContainer" class="fields-container"></div>
+
+        <!-- أزرار العمليات الهندسية -->
+        <div class="action-row">
+            <button class="btn-action-primary btn-grad-geom" onclick="calculateCurrentShape()">احسب المساحة والقياسات</button>
+            <button class="btn-action-clear" onclick="clearGeomFields()">تفريغ</button>
+        </div>
+
+        <!-- صندوق النتائج الهندسية -->
+        <div id="geomResultsCard" class="results-box"></div>
+
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 2. قسم كميات البناء والباطون والحجر (عرض مفرد)            -->
+    <!-- ======================================================== -->
+    <section id="section-build" class="content-card" style="display: none;">
+        
+        <div class="tool-topbar">
+            <div class="active-tool-header">
+                <div class="tool-squircle-badge badge-concrete" id="buildHeaderBadge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="currentColor" fill-opacity="0.18"/>
+                    </svg>
+                </div>
+                <div class="active-tool-badge" id="buildActiveTitle">كميات البناء</div>
+            </div>
+            <button class="btn-back-home" onclick="goHome()">
+                <span>الرئيسية</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- رسالة الخطأ لقسم البناء -->
+        <div id="buildErrorBox" class="error-message"></div>
+
+        <!-- حاوية نماذج البناء والإنشاءات الـ 5 -->
+        <div id="buildFormsContainer" class="fields-container">
+        </div>
+
+        <!-- أزرار العمليات لقسم البناء -->
+        <div class="action-row">
+            <button class="btn-action-primary btn-grad-concrete" id="buildPrimaryCalcBtn" onclick="calculateCurrentBuildSection()">احسب الكميات المطلوبة</button>
+            <button class="btn-action-clear" onclick="clearCurrentBuildFields()">تفريغ</button>
+        </div>
+
+        <!-- صندوق النتائج لقسم البناء -->
+        <div id="buildResultsCard" class="results-box"></div>
+
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 3. قسم كشف الكميات والتكاليف (BOQ)                         -->
+    <!-- ======================================================== -->
+    <section id="section-boq" class="content-card" style="display: none;">
+        
+        <div class="tool-topbar">
+            <div class="active-tool-header">
+                <div class="tool-squircle-badge badge-geom">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                    </svg>
+                </div>
+                <div class="active-tool-badge">كشف الكميات (BOQ)</div>
+            </div>
+            <button class="btn-back-home" onclick="goHome()">
+                <span>الرئيسية</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- بطاقات المؤشرات السريعة الفاتحة -->
+        <div class="boq-kpi-grid">
+            <div class="boq-kpi-card">
+                <span class="boq-kpi-label">إجمالي الباطون (خرسانة)</span>
+                <span class="boq-kpi-val"><span id="kpiTotalConcrete">0</span> كوب</span>
+            </div>
+            <div class="boq-kpi-card">
+                <span class="boq-kpi-label">إجمالي حجر الطوب</span>
+                <span class="boq-kpi-val"><span id="kpiTotalBricks">0</span> طوبة</span>
+            </div>
+            <div class="boq-kpi-card">
+                <span class="boq-kpi-label">حجر الريبس الهوردي</span>
+                <span class="boq-kpi-val"><span id="kpiTotalRib">0</span> حبة</span>
+            </div>
+            <div class="boq-kpi-card">
+                <span class="boq-kpi-label">حجر البناء والواجهات</span>
+                <span class="boq-kpi-val"><span id="kpiTotalStone">0</span> م²</span>
+            </div>
+        </div>
+
+        <div class="boq-total-banner">
+            <span class="boq-kpi-label">التكلفة التقديرية الإجمالية للمشروع</span>
+            <span class="boq-kpi-val total-cost"><span id="kpiTotalCost">0</span> شيكل / عملة</span>
+        </div>
+
+        <!-- قسم تحديد أسعار المواد -->
+        <div class="pricing-section">
+            <div class="pricing-section-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+                </svg>
+                <span>تحديد أسعار المواد لحساب التكلفة التقديرية (اختياري)</span>
+            </div>
+            <div class="fields-grid-2">
+                <div class="field-group">
+                    <label class="field-label" for="price_concrete">سعر كوب الباطون (م³)</label>
+                    <input type="text" inputmode="decimal" id="price_concrete" value="320" placeholder="0.0" class="compact-input" oninput="cleanNumberInput(this); updateBoqTotals();">
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="price_bricks">سعر الألف طوبة</label>
+                    <input type="text" inputmode="decimal" id="price_bricks" value="2600" placeholder="0.0" class="compact-input" oninput="cleanNumberInput(this); updateBoqTotals();">
+                </div>
+            </div>
+            <div class="fields-grid-2">
+                <div class="field-group">
+                    <label class="field-label" for="price_rib">سعر حبة حجر الريبس</label>
+                    <input type="text" inputmode="decimal" id="price_rib" value="3.5" placeholder="0.0" class="compact-input" oninput="cleanNumberInput(this); updateBoqTotals();">
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="price_stone">سعر متر حجر البناء (م²)</label>
+                    <input type="text" inputmode="decimal" id="price_stone" value="110" placeholder="0.0" class="compact-input" oninput="cleanNumberInput(this); updateBoqTotals();">
+                </div>
+            </div>
+        </div>
+
+        <!-- جدول بنود الكشف -->
+        <div class="boq-table-wrapper">
+            <table class="boq-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>البند والعنصر</th>
+                        <th>التصنيف</th>
+                        <th>الكمية</th>
+                        <th>الوحدة</th>
+                        <th>التكلفة</th>
+                        <th>حذف</th>
+                    </tr>
+                </thead>
+                <tbody id="boqTableBody">
+                    <!-- تعبئة تلقائية بالجافاسكربت -->
+                </tbody>
+            </table>
+            <div id="boqEmptyMessage" class="empty-boq-msg">
+                لم تقم بإضافة أي بند بعد. احسب أي كمية واضغط على "أضف للجدول التجميعي" لتجميع كميات وتكاليف المشروع هنا.
+            </div>
+        </div>
+
+        <!-- أزرار الإجراءات على الكشف -->
+        <div class="boq-actions-bar">
+            <button class="btn-boq-action danger" onclick="clearBoqItems()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                </svg>
+                <span>مسح الكشف</span>
+            </button>
+            <button class="btn-boq-action primary" onclick="printOrExportReport()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 6 2 18 2 18 9"/>
+                    <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+                    <rect x="6" y="14" width="12" height="8"/>
+                </svg>
+                <span>طباعة أو حفظ PDF</span>
+            </button>
+        </div>
+
+    </section>
+
+</div>
+
+<!-- ======================================================== -->
+<!-- نافذة الآلة الحاسبة المنبثقة الذكية الفاتحة               -->
+<!-- ======================================================== -->
+<div id="calcModal" class="calc-modal-overlay" onclick="closeModalOnOutside(event)">
+    <div class="calc-popup-card">
+        
+        <div class="calc-header">
+            <div class="calc-title-box">
+                <div class="calc-modal-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                        <rect x="4" y="2" width="16" height="20" rx="2" />
+                        <line x1="8" y1="6" x2="16" y2="6" />
+                        <path d="M16 10h.01M12 10h.01M8 10h.01M16 14h.01M12 14h.01M8 14h.01M16 18h.01M12 18h.01M8 18h.01" />
+                    </svg>
+                </div>
+                <span>الآلة الحاسبة</span>
+            </div>
+            <button class="calc-close-btn" onclick="closeCalcModal()">✕</button>
+        </div>
+
+        <div class="calc-screen">
+            <div id="calcSubExpr" class="calc-sub-text"></div>
+            <div id="calcDisplay" class="calc-main-num">0</div>
+        </div>
+
+        <div class="calc-grid">
+            <button class="c-btn c-op" onclick="calcOp('÷')">÷</button>
+            <button class="c-btn c-op" onclick="calcPercent()">%</button>
+            <button class="c-btn c-num" onclick="calcBackspace()">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 4H8l-7 8 7 8h13a2 2 0 002-2V6a2 2 0 00-2-2zM18 9l-6 6M12 9l6 6"/>
+                </svg>
+            </button>
+            <button class="c-btn c-clear" onclick="calcClear()">C</button>
+
+            <button class="c-btn c-op" onclick="calcOp('×')">×</button>
+            <button class="c-btn c-num" onclick="calcDigit('9')">9</button>
+            <button class="c-btn c-num" onclick="calcDigit('8')">8</button>
+            <button class="c-btn c-num" onclick="calcDigit('7')">7</button>
+
+            <button class="c-btn c-op" onclick="calcOp('-')">-</button>
+            <button class="c-btn c-num" onclick="calcDigit('6')">6</button>
+            <button class="c-btn c-num" onclick="calcDigit('5')">5</button>
+            <button class="c-btn c-num" onclick="calcDigit('4')">4</button>
+
+            <button class="c-btn c-op" onclick="calcOp('+')">+</button>
+            <button class="c-btn c-num" onclick="calcDigit('3')">3</button>
+            <button class="c-btn c-num" onclick="calcDigit('2')">2</button>
+            <button class="c-btn c-num" onclick="calcDigit('1')">1</button>
+
+            <button class="c-btn c-equal" onclick="calcEquals()">=</button>
+            <button class="c-btn c-num" onclick="calcDot()">.</button>
+            <button class="c-btn c-num" onclick="calcDigit('0')">0</button>
+            <button class="c-btn c-num" onclick="calcNegate()">±</button>
+        </div>
+
+        <button class="calc-insert-btn" onclick="insertCalcResultToActiveField()">
+            <span>+ إدراج الناتج في الحقل</span>
+        </button>
+
+    </div>
+</div>
+
+<!-- صندوق الإشعار السريع (Toast) -->
+<div id="toastNotification" class="toast-box">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+        <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+        <polyline points="22 4 12 14.01 9 11.01"/>
+    </svg>
+    <span id="toastMsg">تمت الإضافة بنجاح</span>
+</div>
+
+<!-- شريط تثبيت التطبيق العائم للهواتف الذكية (Android & iOS) -->
+<div id="pwaInstallBanner" class="pwa-install-banner" role="region" aria-label="تثبيت التطبيق">
+    <div class="pwa-banner-row">
+        <div class="pwa-banner-info">
+            <div class="pwa-banner-badge">JH</div>
+            <div class="pwa-banner-text">
+                <div class="pwa-banner-title">تثبيت التطبيق</div>
+                <div class="pwa-banner-sub" id="pwaBannerSub">أضف حاسبة القياسات والبناء لشاشة هاتفك للعمل بدون إنترنت</div>
+            </div>
+        </div>
+        <div class="pwa-banner-actions">
+            <button class="btn-pwa-install" id="pwaInstallActionBtn" onclick="triggerPwaInstall()">تثبيت التطبيق</button>
+            <button class="btn-pwa-dismiss" onclick="dismissPwaBanner()" aria-label="إغلاق">✕</button>
+        </div>
+    </div>
+    <div id="pwaIosInstructions" class="pwa-ios-guide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+        </svg>
+        <span>للتثبيت على آيفون: اضغط على زر <b>المشاركة (Share)</b> في الأسفل ثم اختر <b>"إضافة إلى الصفحة الرئيسية"</b>.</span>
+    </div>
+</div>
+
+
+</body>
+</html>
