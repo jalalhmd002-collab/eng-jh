@@ -11,7 +11,7 @@ function initPwaSupport() {
         });
     }
 
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isStandalone = window.matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches || document.referrer.startsWith('android-app://') || window.navigator.standalone === true;
     let dismissed = false;
     try {
         dismissed = sessionStorage.getItem('jh_pwa_banner_dismissed') === '1';
@@ -21,7 +21,6 @@ function initPwaSupport() {
 
     const ua = window.navigator.userAgent || '';
     isIosDevice = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-    const isMobile = isIosDevice || /Android/i.test(ua);
 
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
@@ -37,12 +36,6 @@ function initPwaSupport() {
 
     if (isIosDevice) {
         setTimeout(() => showPwaBanner(true), 1200);
-    } else if (isMobile) {
-        setTimeout(() => {
-            if (!deferredInstallPrompt) {
-                showPwaBanner(false);
-            }
-        }, 2500);
     }
 }
 function showPwaBanner(isIos) {
@@ -58,12 +51,16 @@ function showPwaBanner(isIos) {
         iosBox.style.display = 'none';
         actionBtn.innerText = 'تثبيت التطبيق';
     }
+    banner.hidden = false;
     banner.classList.add('show');
 }
 
 function hidePwaBanner() {
     const banner = document.getElementById('pwaInstallBanner');
-    if (banner) banner.classList.remove('show');
+    if (banner) {
+        banner.hidden = true;
+        banner.classList.remove('show');
+    }
 }
 
 function dismissPwaBanner() {
@@ -75,57 +72,99 @@ function dismissPwaBanner() {
 
 async function triggerPwaInstall() {
     if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const choiceResult = await deferredInstallPrompt.userChoice;
-        if (choiceResult && choiceResult.outcome === 'accepted') {
-            hidePwaBanner();
-        }
+        const prompt = deferredInstallPrompt;
         deferredInstallPrompt = null;
-        return;
-    }
-
-    if (isIosDevice) {
-        const iosBox = document.getElementById('pwaIosInstructions');
-        iosBox.style.display = 'flex';
+        hidePwaBanner();
+        try {
+            await prompt.prompt();
+        } catch {
+            showToast('تعذّر فتح نافذة التثبيت');
+        }
+    } else if (isIosDevice) {
         showToast('اضغط على زر المشاركة بالأسفل ثم "إضافة إلى الصفحة الرئيسية"');
     } else {
-        showToast('افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "الإضافة إلى الشاشة الرئيسية"');
+        hidePwaBanner();
     }
 }
 
-function watchUpdates(registration) {
+async function readVersion(remote = false) {
+    // الرابط العادي من النسخة المحلية. الاستعلام يتجاوز ذاكرة العامل ويفحص الخادم.
+    const response = await fetch(remote ? './version.json?check' : './version.json', {
+        cache: 'no-store', signal: AbortSignal.timeout(15000)
+    });
+    if (!response.ok) throw new Error('Version unavailable');
+    const { version } = await response.json();
+    if (!Number.isSafeInteger(version) || version < 1) throw new Error('Invalid version');
+    return version;
+}
+
+function downloadUpdate(worker) {
+    return new Promise((resolve, reject) => {
+        const channel = new MessageChannel();
+        const timer = setTimeout(() => {
+            channel.port1.close();
+            reject(new Error('Update timeout'));
+        }, 90000);
+        channel.port1.onmessage = ({ data }) => {
+            clearTimeout(timer);
+            channel.port1.close();
+            if (data) resolve();
+            else reject(new Error('Download failed'));
+        };
+        worker.postMessage({ type: 'DOWNLOAD_RELEASE' }, [channel.port2]);
+    });
+}
+
+async function watchUpdates(registration) {
     const banner = document.getElementById('updateBanner');
+    const title = document.getElementById('updateTitle');
     const check = document.getElementById('checkUpdate');
     const apply = document.getElementById('applyUpdate');
     const later = document.getElementById('laterUpdate');
     const defaultLabel = check.textContent;
+    const service = navigator.serviceWorker;
     let applying = false;
-    let lastCheck = Date.now();
+    let dismissed = null;
+    let latest = 0;
+    let workerChanged = false;
+    let lastCheck = 0;
+    let activationTimer;
 
-    function offerUpdate() {
-        if (!registration.waiting || !navigator.serviceWorker.controller) return;
-        hidePwaBanner();
+    await service.ready;
+    const running = await readVersion();
+    try {
+        if (sessionStorage.getItem('jh_update_pending')) {
+            sessionStorage.removeItem('jh_update_pending');
+            showToast('تم تثبيت التحديث بنجاح');
+        }
+    } catch {}
+
+    function pendingUpdate() {
+        return registration.waiting || (workerChanged ? 'worker' : latest > running ? latest : null);
+    }
+
+    function offer(manual = false) {
+        const pending = pendingUpdate();
+        if (!pending || applying) return false;
         check.textContent = 'عرض التحديث المتاح';
-        banner.hidden = false;
+        if (manual || dismissed !== pending) {
+            hidePwaBanner();
+            title.textContent = latest > running ? 'يتوفر تحديث جديد · الإصدار ' + latest : 'تحديث جديد جاهز';
+            banner.hidden = false;
+        }
+        return true;
     }
 
     function watchInstall() {
         const worker = registration.installing;
         if (!worker) return;
         worker.addEventListener('statechange', () => {
-            if (worker.state === 'installed') offerUpdate();
-            if (worker.state === 'redundant' && !registration.waiting && !applying) {
-                showToast('تعذّر تنزيل التحديث. حاول مجددًا لاحقًا.');
-            }
+            if (worker.state === 'installed') offer();
         });
     }
 
     async function checkForUpdates(manual = false) {
-        if (registration.waiting) {
-            if (manual) offerUpdate();
-            return;
-        }
-        if (check.disabled || applying) return;
+        if (applying || check.disabled || (manual && offer(true))) return;
         if (!navigator.onLine) {
             if (manual) showToast('اتصل بالإنترنت للتحقق من التحديثات');
             return;
@@ -134,52 +173,75 @@ function watchUpdates(registration) {
         check.disabled = true;
         if (manual) check.textContent = 'جارٍ التحقق…';
         try {
-            if (!registration.installing) await registration.update();
-            if (registration.waiting) offerUpdate();
-            else if (manual) showToast(registration.installing ? 'جارٍ تنزيل التحديث…' : 'لديك أحدث إصدار');
+            if (!registration.installing && !registration.waiting) {
+                registration.update().catch(() => {});
+            }
+            latest = await readVersion(true);
+            if (!offer(manual) && manual) showToast('لديك أحدث إصدار');
         } catch {
             if (manual) showToast('تعذّر التحقق من التحديثات. حاول مرة أخرى.');
         } finally {
             check.disabled = false;
-            if (!registration.waiting) check.textContent = defaultLabel;
+            if (!pendingUpdate()) check.textContent = defaultLabel;
         }
+    }
+
+    function reopen() {
+        try { sessionStorage.setItem('jh_update_pending', '1'); } catch {}
+        location.reload();
     }
 
     check.hidden = false;
     check.onclick = () => checkForUpdates(true);
-    later.onclick = () => { banner.hidden = true; };
-    apply.onclick = () => {
+    later.onclick = () => {
+        dismissed = pendingUpdate();
+        banner.hidden = true;
+    };
+    function retryUpdate() {
+        applying = false;
+        apply.disabled = later.disabled = false;
+        apply.textContent = 'إعادة المحاولة';
+        title.textContent = 'تعذّر التحديث. تحقّق من اتصال الإنترنت.';
+    }
+
+    apply.onclick = async () => {
         if (applying) return;
-        if (!registration.waiting) {
-            banner.hidden = true;
-            checkForUpdates(true);
-            return;
-        }
         applying = true;
         apply.disabled = later.disabled = true;
-        apply.textContent = 'جارٍ التحديث…';
-        registration.waiting.postMessage({ type: 'APPLY_UPDATE' });
+        apply.textContent = 'جارٍ تثبيت التحديث…';
+        try {
+            if (registration.waiting) {
+                activationTimer = setTimeout(retryUpdate, 20000);
+                registration.waiting.postMessage({ type: 'APPLY_UPDATE' });
+                return;
+            }
+            if (!workerChanged && await readVersion() < latest) {
+                apply.textContent = 'جارٍ تنزيل التحديث…';
+                await downloadUpdate(service.controller || registration.active);
+                if (await readVersion() < latest) throw new Error('Outdated cache');
+            }
+            reopen();
+        } catch {
+            clearTimeout(activationTimer);
+            retryUpdate();
+        }
     };
 
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-        // لا نعيد تحميل جلسات أخرى قد تحتوي على حسابات غير محفوظة.
-        if (applying) {
-            applying = false;
-            location.reload();
-        } else {
-            banner.hidden = true;
-            check.textContent = defaultLabel;
-        }
+    service.addEventListener('controllerchange', () => {
+        clearTimeout(activationTimer);
+        if (applying) return reopen();
+        workerChanged = true;
+        offer();
     });
     registration.addEventListener('updatefound', watchInstall);
     watchInstall();
-    offerUpdate();
-    if (registration.active) checkForUpdates();
+    offer();
+    checkForUpdates();
     window.addEventListener('online', () => checkForUpdates());
     document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && Date.now() - lastCheck > 60000) checkForUpdates();
+        if (!document.hidden && Date.now() - lastCheck > 15000) checkForUpdates();
     });
     setInterval(() => {
         if (!document.hidden) checkForUpdates();
-    }, 30 * 60 * 1000);
+    }, 15 * 60 * 1000);
 }

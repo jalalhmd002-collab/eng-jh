@@ -6,8 +6,21 @@ let calcPrev = null;
 let calcOperation = null;
 let calcResetDisplay = false;
 
+function getCalcTarget() {
+    const active = activeTargetFieldId && document.getElementById(activeTargetFieldId);
+    if (active && active.offsetParent !== null) return active;
+    const inputs = Array.from(document.querySelectorAll('input[type="text"]'))
+        .filter(input => input.offsetParent !== null);
+    return inputs.find(input => !input.value.trim()) || inputs[0];
+}
+
+document.querySelector('.pricing-section').addEventListener('focusin', (event) => {
+    if (event.target.matches('input')) activeTargetFieldId = event.target.id;
+});
+
 function openCalcModal(fieldId) {
     if (fieldId) activeTargetFieldId = fieldId;
+    document.querySelector('.calc-insert-btn').style.display = getCalcTarget() ? '' : 'none';
     document.getElementById('calcModal').style.display = 'flex';
 }
 
@@ -119,21 +132,10 @@ function insertCalcResultToActiveField() {
     const num = parseFloat(calcCurrent);
     const valToInsert = isNaN(num) ? calcCurrent : fmt(num);
     
-    let target = activeTargetFieldId ? document.getElementById(activeTargetFieldId) : null;
-
-    if (!target) {
-        const visibleInputs = Array.from(document.querySelectorAll('input[type="text"]')).filter(inp => inp.offsetParent !== null);
-        for (let inp of visibleInputs) {
-            if (inp.value.trim() === '') {
-                target = inp;
-                break;
-            }
-        }
-        if (!target && visibleInputs.length > 0) target = visibleInputs[0];
-    }
-
+    const target = getCalcTarget();
     if (target) {
         target.value = valToInsert;
+        if (target.closest('.pricing-section')) target.dispatchEvent(new Event('input', { bubbles: true }));
         target.focus();
     }
 

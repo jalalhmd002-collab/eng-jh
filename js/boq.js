@@ -53,10 +53,11 @@ function renderBoqTable() {
         row.insertCell().append(tag);
         row.insertCell().textContent = fmt(item.qty);
         row.insertCell().textContent = item.unit;
-        row.insertCell().style.color = 'var(--accent-green)';
+        row.insertCell().className = 'boq-cost';
         const button = document.createElement('button');
         button.className = 'btn-del-item';
         button.title = 'حذف';
+        button.setAttribute('aria-label', 'حذف ' + item.name);
         button.textContent = '✕';
         button.onclick = () => removeBoqItem(item.id);
         row.insertCell().append(button);

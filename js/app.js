@@ -20,6 +20,7 @@ function toggleDarkMode() {
 
 function applyTheme(isDark, persist) {
     document.body.classList.toggle('dark-mode', isDark);
+    document.getElementById('themeLabel').textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
     const moonIcon = document.getElementById('themeIconMoon');
     const sunIcon = document.getElementById('themeIconSun');
     const metaTheme = document.getElementById('metaThemeColor');
@@ -41,16 +42,12 @@ function goHome() {
     document.getElementById('section-geom').style.display = 'none';
     document.getElementById('section-build').style.display = 'none';
     document.getElementById('section-boq').style.display = 'none';
-    const boqBtn = document.getElementById('topBoqBtn');
-    if (boqBtn) boqBtn.classList.remove('active');
 }
 
 // فتح أداة محددة من الشبكة الرئيسية
 function openTool(category, itemKey) {
     document.getElementById('view-home').style.display = 'none';
     document.getElementById('section-boq').style.display = 'none';
-    const boqBtn = document.getElementById('topBoqBtn');
-    if (boqBtn) boqBtn.classList.remove('active');
 
     if (category === 'geom') {
         currentView = 'geom';
@@ -94,17 +91,29 @@ function openTool(category, itemKey) {
     }
 }
 
-// فتح شاشة كشف الكميات (BOQ) من الشريط العلوي
+// فتح شاشة كشف الكميات (BOQ)
 function openBoqView() {
     currentView = 'boq';
     document.getElementById('view-home').style.display = 'none';
     document.getElementById('section-geom').style.display = 'none';
     document.getElementById('section-build').style.display = 'none';
     document.getElementById('section-boq').style.display = 'flex';
-    const boqBtn = document.getElementById('topBoqBtn');
-    if (boqBtn) boqBtn.classList.add('active');
     renderBoqTable();
 }
+
+const appMenu = document.getElementById('appMenu');
+document.addEventListener('click', (event) => {
+    if (!appMenu.contains(event.target) || event.target.closest('button')) appMenu.open = false;
+});
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && appMenu.open) {
+        appMenu.open = false;
+        appMenu.querySelector('summary').focus();
+    }
+});
+document.addEventListener('focusin', (event) => {
+    if (!appMenu.contains(event.target)) appMenu.open = false;
+});
 
 initTheme();
 loadBoqFromStorage();

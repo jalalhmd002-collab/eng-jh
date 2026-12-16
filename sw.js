@@ -1,8 +1,9 @@
 const CACHE_PREFIX = `jh-calc-offline:${self.registration.scope}:`;
-// ارفع رقم الإصدار مع كل نشر حتى تكتشف الهواتف الملفات الجديدة.
-const CACHE_NAME = `${CACHE_PREFIX}v4`;
+// رقم إصدار التطبيق في version.json. هذا الاسم ثابت لتحديث الملفات دفعة واحدة.
+const CACHE_NAME = `${CACHE_PREFIX}releases`;
 const APP_SHELL = new URL('./index.html', self.registration.scope).href;
 const ASSETS = new Set([
+    './version.json',
     './manifest.json',
     './css/base.css',
     './css/tools.css',
@@ -25,16 +26,28 @@ const ASSETS = new Set([
     './icons/apple-touch-icon.png'
 ].map((path) => new URL(path, self.registration.scope).href));
 
-self.addEventListener('install', (event) => {
-    event.waitUntil((async () => {
-        const cache = await caches.open(CACHE_NAME);
-        await cache.addAll([APP_SHELL, ...ASSETS].map((url) => new Request(url, { cache: 'reload' })));
-    })());
+// addAll يحدّث الدفعة كاملة أو يترك النسخة السابقة سليمة عند فشل أي ملف.
+async function downloadRelease() {
+    const cache = await caches.open(CACHE_NAME);
+    const requests = [APP_SHELL, ...ASSETS].map(url => new Request(url, { cache: 'reload' }));
+    await cache.addAll(requests);
+}
+
+self.addEventListener('install', event => {
+    event.waitUntil(downloadRelease());
 });
 
-self.addEventListener('message', (event) => {
+let downloading;
+self.addEventListener('message', event => {
     if (event.data?.type === 'APPLY_UPDATE') {
+        // التوافق مع زر التحديث في الإصدارات السابقة وعند تغيير العامل نفسه.
         event.waitUntil(self.skipWaiting());
+    } else if (event.data?.type === 'DOWNLOAD_RELEASE') {
+        if (!downloading) downloading = downloadRelease().finally(() => { downloading = null; });
+        event.waitUntil(downloading.then(
+            () => event.ports[0].postMessage(true),
+            () => event.ports[0].postMessage(false)
+        ));
     }
 });
 
