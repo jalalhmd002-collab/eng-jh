@@ -366,6 +366,39 @@ body.dark-mode .c-clear {
     pointer-events: none;
 }
 
+.pwa-install-banner[hidden] {
+    display: none;
+}
+
+.pwa-install-banner.show, #updateBanner:not([hidden]) {
+    transform: translateX(-50%);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.check-update {
+    align-self: center;
+    background: transparent;
+    border: 0;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 8px 16px;
+    min-height: 44px;
+    font-size: 0.85rem;
+}
+
+#updateBanner .btn-pwa-install {
+    flex: 1;
+    min-height: 44px;
+    background: #047857;
+    box-shadow: none;
+}
+
+#updateBanner .pwa-banner-sub {
+    margin-top: 5px;
+    line-height: 1.6;
+}
+
 body.dark-mode .pwa-install-banner {
     background: rgba(39, 52, 73, 0.96);
     border-color: #475569;

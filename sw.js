@@ -1,5 +1,6 @@
 const CACHE_PREFIX = `jh-calc-offline:${self.registration.scope}:`;
-const CACHE_NAME = `${CACHE_PREFIX}v3`;
+// ارفع رقم الإصدار مع كل نشر حتى تكتشف الهواتف الملفات الجديدة.
+const CACHE_NAME = `${CACHE_PREFIX}v4`;
 const APP_SHELL = new URL('./index.html', self.registration.scope).href;
 const ASSETS = new Set([
     './manifest.json',
@@ -28,8 +29,13 @@ self.addEventListener('install', (event) => {
     event.waitUntil((async () => {
         const cache = await caches.open(CACHE_NAME);
         await cache.addAll([APP_SHELL, ...ASSETS].map((url) => new Request(url, { cache: 'reload' })));
-        await self.skipWaiting();
     })());
+});
+
+self.addEventListener('message', (event) => {
+    if (event.data?.type === 'APPLY_UPDATE') {
+        event.waitUntil(self.skipWaiting());
+    }
 });
 
 self.addEventListener('activate', (event) => {

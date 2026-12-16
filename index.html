@@ -292,6 +292,7 @@
             </div>
         </div>
 
+        <button type="button" id="checkUpdate" class="check-update" hidden>التحقق من وجود تحديث</button>
     </main>
 
     <!-- ======================================================== -->
@@ -568,6 +569,20 @@
     </svg>
     <span id="toastMsg">تمت الإضافة بنجاح</span>
 </div>
+
+<section id="updateBanner" class="pwa-install-banner" aria-labelledby="updateTitle" hidden>
+    <div class="pwa-banner-info" role="status">
+        <img src="./icons/icon-192.png" width="44" height="44" alt="">
+        <div class="pwa-banner-text">
+            <div class="pwa-banner-title" id="updateTitle">تحديث جديد جاهز</div>
+            <div class="pwa-banner-sub">سيُعاد فتح التطبيق. أنهِ حساباتك أولًا حتى لا تفقد المدخلات غير المحفوظة.</div>
+        </div>
+    </div>
+    <div class="pwa-banner-actions">
+        <button type="button" class="btn-pwa-install" id="applyUpdate">تحديث الآن</button>
+        <button type="button" class="check-update" id="laterUpdate">لاحقًا</button>
+    </div>
+</section>
 
 <!-- شريط تثبيت التطبيق العائم للهواتف الذكية (Android & iOS) -->
 <div id="pwaInstallBanner" class="pwa-install-banner" role="region" aria-label="تثبيت التطبيق">
