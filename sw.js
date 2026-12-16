@@ -1,6 +1,6 @@
 const CACHE_PREFIX = `jh-calc-offline:${self.registration.scope}:`;
 // رقم إصدار التطبيق في version.json. هذا الاسم ثابت لتحديث الملفات دفعة واحدة.
-const CACHE_NAME = `${CACHE_PREFIX}releases`;
+const CACHE_NAME = `${CACHE_PREFIX}releases-2`;
 const APP_SHELL = new URL('./index.html', self.registration.scope).href;
 const ASSETS = new Set([
     './version.json',
@@ -19,11 +19,11 @@ const ASSETS = new Set([
     './js/calculator.js',
     './js/pwa.js',
     './js/app.js',
-    './icons/favicon.ico',
-    './icons/icon-192.png',
-    './icons/icon-512.png',
-    './icons/icon-maskable-512.png',
-    './icons/apple-touch-icon.png'
+    './icons/favicon.ico?icon=triangle-7',
+    './icons/icon-192.png?icon=triangle-7',
+    './icons/icon-512.png?icon=triangle-7',
+    './icons/icon-maskable-512.png?icon=triangle-7',
+    './icons/apple-touch-icon.png?icon=triangle-7'
 ].map((path) => new URL(path, self.registration.scope).href));
 
 // addAll يحدّث الدفعة كاملة أو يترك النسخة السابقة سليمة عند فشل أي ملف.

@@ -249,7 +249,7 @@ body {
 }
 
 /* ======================================================== */
-/* شبكة الرئيسية (أيقونات Apple iOS Squircle ~72x72 بكسل)     */
+/* شبكة الرئيسية (أيقونات Apple iOS Squircle 68x68 بكسل)     */
 /* ======================================================== */
 .home-view {
     display: flex;
@@ -294,11 +294,6 @@ body.dark-mode .home-category-title {
     align-items: start;
 }
 
-@media (max-width: 350px) {
-    .tiles-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
 
 .app-tile {
     width: 100%;
@@ -430,4 +425,67 @@ body.dark-mode .home-category-title {
     -webkit-box-orient: vertical;
     overflow: hidden;
     word-break: break-word;
+}
+
+/* ضبط الرئيسية حسب المساحة المرئية للهاتف مع بقاء كل صفوف الأدوات في مكانها. */
+@media screen and (max-width: 600px) {
+    .home-view {
+        flex: 1;
+        justify-content: space-between;
+        --tile-size: min(16.8vw, 64px);
+        --tile-size: clamp(46px, min(16.8vw, 12dvh - 23px), 64px);
+        gap: clamp(8px, 5dvh - 22px, 18px);
+        padding: 2px 0;
+    }
+
+    .home-category-title {
+        font-size: 16px;
+        line-height: 1.45;
+    }
+
+    .home-category-group { gap: clamp(5px, 3dvh - 13px, 14px); }
+    .tiles-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(6px, 4dvh - 18px, 14px) 4px;
+    }
+
+    .app-tile { gap: clamp(4px, 2dvh - 9px, 7px); }
+    .tile-icon-wrap {
+        width: var(--tile-size);
+        height: var(--tile-size);
+        border-radius: 32%;
+    }
+    .tile-icon-wrap::before, .tile-icon-wrap::after { border-radius: inherit; }
+    .tile-icon-wrap svg { width: 48%; height: 48%; }
+    .tile-label { font-size: clamp(13px, 4.05vw, 15px); }
+    .home-boq {
+        min-height: clamp(44px, 6.5dvh, 50px);
+        font-size: 16.5px;
+    }
+
+    body:has(#view-home[style*="display: flex"]) {
+        padding-block: 8px max(10px, env(safe-area-inset-bottom));
+    }
+    .app-container:has(#view-home[style*="display: flex"]) {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+    .app-container:has(#view-home[style*="display: flex"]) .header-bar {
+        padding-bottom: 8px;
+    }
+    .app-container:has(#view-home[style*="display: flex"]) h1 button {
+        font-size: clamp(16.5px, 4.85vw, 20.5px);
+    }
+}
+
+@media screen and (max-width: 600px) and (max-height: 680px) {
+    .app-container:has(#view-home[style*="display: flex"]) {
+        padding-block: 4px 8px;
+        gap: 4px;
+    }
+    .app-container:has(#view-home[style*="display: flex"]) .header-bar {
+        padding-bottom: 4px;
+    }
+    .app-tile { padding-block: 0; }
+    .home-category-title { font-size: 15px; }
 }
